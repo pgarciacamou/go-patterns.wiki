@@ -1,4 +1,10 @@
-# **DOCUMENTATION IN PROGRESS**
+# WORK IN PROGRESS
+
+**NOTE:**
+
+* The documentation is still on going.
+* The examples can be wrong and change at any time.
+--------
 
 All patterns using this library are constructed on the go and can be wrapped around each other.
 
