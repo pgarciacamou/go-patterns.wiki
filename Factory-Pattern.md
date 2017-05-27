@@ -79,5 +79,24 @@ console.log(yourMazda);
 
 ### Advanced Use Case Example: Factory of factories.
 
+```js
+import patterns from 'go-patterns';
 
+let { factory } = patterns;
+let CarFactory = factory().build();
+let FactoryOfCarFactories = factory().build();
 
+let factoryOfCarFactories = new FactoryOfCarFactories();
+factoryOfCarFactories.add('car-factory', CarFactory);
+
+class Civic {
+  constructor(vin) {
+    this.vin = vin;
+  }
+}
+
+let honda = factoryOfCarFactories.create('car-factory');
+honda.add('civic', Civic);
+
+console.log(honda.create('civic', 'vin2')); // => Civic { vin: 'vin2' }
+```
