@@ -10,7 +10,7 @@ All patterns using this library are constructed on the go and can be wrapped aro
 >
 > \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book/#categoriesofdesignpatterns)
 
-1. Factory
+1. [Factory](./Factory-Pattern)
 2. Singleton
 
 
