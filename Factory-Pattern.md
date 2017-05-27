@@ -12,7 +12,7 @@
 
 ## How to use
 
-### Basic
+### Basic Use Case
 
 The most basic implementation, of all the patterns, do not require any options.
 
@@ -26,7 +26,7 @@ factory.add('object', arg => ({test: arg}));
 factory.create('product', 'testing'); // {test: 'testing'}
 ```
 
-### Medium
+### Verbose Use Case
 
 ```js
 import patterns from 'go-patterns';
@@ -39,8 +39,8 @@ class Car {
   }
 }
 
-let CarFactory = patterns.factoryBuilder({
-  constructor(id, name, location) {
+let CarFactory = patterns.factory({
+  constructor: function(id, name, location) {
     this.factoryName = name;
     this.factoryId = id;
     this.factoryLocation = location;
@@ -61,17 +61,17 @@ let CarFactory = patterns.factoryBuilder({
 
 class Mazda3 extends Car {
   constructor(vin, type, doors) {
-    this.name = 'mazda3';
     super(vin, 'Mazda', type);
+    this.name = 'mazda3';
     this.doors = doors;
   }
 }
 
 let mazdaFactory = new CarFactory(1, 'Mazda', 'San Diego, CA, United States');
 mazdaFactory.add('mazda3', Mazda3);
-mazdaFactory.getFactoryName(); // Mazda
-mazdaFactory.create('mazda3', 'vin1', CarFactory.carTypes.sedan, 4); // Car { name: 'mazda3', vin: 'vin1', make: 'Mazda', type: 2, doors: 4 }
+console.log(mazdaFactory.getFactoryName()); // Mazda
+console.log(mazdaFactory.create('mazda3', 'vin1', CarFactory.carTypes.sedan, 4)); // Mazda3 { vin: 'vin1', make: 'Mazda', type: 2, name: 'mazda3', doors: 4 }
 ```
 
-### Hard
+### Advanced Use Case
 
