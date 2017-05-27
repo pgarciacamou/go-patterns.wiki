@@ -2,7 +2,7 @@
 
 **NOTE:**
 
-* The documentation is still on going.
+* The documentation is still ongoing.
 * The examples can be wrong and change at any time.
 --------
 
@@ -23,7 +23,7 @@ let Factory = patterns.factoryBuilder().build();
 let factory = new Factory();
 factory.add('object', arg => ({test: arg}));
 
-factory.create('product', 'testing'); // {test: 'testing'}
+factory.create('product', 'testing'); // => {test: 'testing'}
 ```
 
 ### Verbose Use Case
@@ -77,5 +77,7 @@ console.log(yourMazda);
 // => Mazda3 { vin: 'vin1', make: 'Mazda', type: 2, name: 'mazda3', doors: 4 }
 ```
 
-### Advanced Use Case
+### Advanced Use Case Example: Factory of factories.
+
+
 
