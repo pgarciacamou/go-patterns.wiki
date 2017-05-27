@@ -2,7 +2,7 @@
 
 **NOTE:**
 
-* The documentation is still on going.
+* The documentation is still ongoing.
 * The examples can be wrong and change at any time.
 --------
 
