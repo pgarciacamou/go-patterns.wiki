@@ -69,8 +69,11 @@ class Mazda3 extends Car {
 
 let mazdaFactory = new CarFactory(1, 'Mazda', 'San Diego, CA, United States');
 mazdaFactory.add('mazda3', Mazda3);
-console.log(mazdaFactory.getFactoryName()); // Mazda
-console.log(mazdaFactory.create('mazda3', 'vin1', CarFactory.carTypes.sedan, 4)); // Mazda3 { vin: 'vin1', make: 'Mazda', type: 2, name: 'mazda3', doors: 4 }
+
+console.log(mazdaFactory.getFactoryName()); 
+// => Mazda
+console.log(mazdaFactory.create('mazda3', 'vin1', CarFactory.carTypes.sedan, 4));
+// => Mazda3 { vin: 'vin1', make: 'Mazda', type: 2, name: 'mazda3', doors: 4 }
 ```
 
 ### Advanced Use Case
