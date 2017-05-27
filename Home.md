@@ -1,4 +1,4 @@
-<h1 style="color:red;">WORK IN PROGRESS</h1>
+# **WORK IN PROGRESS**
 
 All patterns using this library are constructed on the go and can be wrapped around each other.
 
