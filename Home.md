@@ -22,4 +22,4 @@ All patterns using this library are constructed on the go and can be wrapped aro
 # Advance topics:
 
 1. [Wrapping Patterns](./Wrapping-Patterns)
-2. [Creating Custom Patterns](./Custom Patterns)
+2. [Creating Custom Patterns](./Custom-Patterns)
