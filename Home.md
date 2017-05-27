@@ -1,4 +1,4 @@
-# **WORK IN PROGRESS**
+# **DOCUMENTATION IN PROGRESS**
 
 All patterns using this library are constructed on the go and can be wrapped around each other.
 
