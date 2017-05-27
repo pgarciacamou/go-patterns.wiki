@@ -1,5 +1,4 @@
 # WORK IN PROGRESS
-# How to use the patterns.
 
 All patterns using this library are constructed on the go and can be wrapped around each other.
 
