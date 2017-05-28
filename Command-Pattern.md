@@ -43,20 +43,20 @@ console.log(command.execute('stop')); // => stopped
 
 ### Advanced Use Case Example: Undo-Redo.
 
-This implementation also uses the [Customizing Patterns](./Customizing-Patterns) advanced functionality.
+This implementation also uses the [Customizing Patterns](./Customizing-Patterns) advanced functionality, which requires you to fully understand how a pattern inner implementation works to be able to modify it. This UndoManager could extend go-patterns as an extra pattern, which you can see in [Creating Custom Patterns](./Creating-Custom-Patterns).
 
 ```js
 import patterns from 'go-patterns';
 
 let UndoManager = patterns.command({
   constructor: function() {
-    this.methods = {};
     this.pit = new UndoManager.Node();
+    this.methods = {};
 
     // shadow original method
     let execute = this.execute.bind(this);
     this.execute = (...args) => {
-      execute(...args);
+      execute('run', ...args);
       this._onExecute(...args);
     };
   },
@@ -65,20 +65,23 @@ let UndoManager = patterns.command({
       this.data = data;
       this.previous = null;
       this.next = null;
-    }
+    },
+    implementsIUndoRedo: (function () {
+      let IUndoRedo = ['run', 'undo', 'redo'];
+      return obj => IUndoRedo.map(method => obj[method] instanceof Function).reduce((a, b) => a && b);
+    })()
   },
   publics: {
-    _onExecute(_, ...args) {
-      if(_ !== 'run') {
-        return this.execute('run', _, ...args);
-      }
+    _onExecute(...args) {
       let pit = new UndoManager.Node(args);
       pit.previous = this.pit;
       this.pit.next = pit;
       this.pit = pit;
     },
     add(method, obj) {
-      this.methods[method] = obj;
+      if(UndoManager.implementsIUndoRedo(obj)) {
+        this.methods[method] = obj;
+      }
     },
     run(method, ...args) {
       return this.methods[method] && this.methods[method].run(...args);
@@ -104,15 +107,15 @@ let UndoManager = patterns.command({
 let undoManager = new UndoManager();
 
 let x = 0;
-undoManager.add('test', {
+undoManager.add('increaseCounterBy', {
   run: (val) => x += val,
   redo: (val) => x += val,
   undo: (val) => x -= val
 });
-undoManager.execute('test', 2);
-console.log(x); // => 2
+undoManager.execute('increaseCounterBy', 1);
+console.log(x); // => 1
 undoManager.undo();
 console.log(x); // => 0
 undoManager.redo();
-console.log(x); // => 2
+console.log(x); // => 1
 ```
