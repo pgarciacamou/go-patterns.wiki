@@ -48,12 +48,19 @@ mediator.broadcast({ key: 'hi everyone' }, 'fromA'); // A and B get => { key: 'h
 ```js
 import patterns from 'go-patterns';
 
-Mediator = mediatorBuilder({
-      constructor: function(...args) {
-        constructor(...args);
-      },
-      publics: {
-        test: 'testing'
-      }
-    }).build();
+let OrgChat = patterns.mediator({
+  constructor: function() {
+    this.name = "Organization Chat";
+  },
+  publics: {
+    delete(name) {
+      delete this.participants[name];
+    }
+  }
+}).build();
+let orgChat = new OrgChat();
+
+orgChat.register('Asdfgh', (msg, sender) => console.log(msg, sender));
+orgChat.delete('Asdfgh');
+orgChat.broadcast('Is anyone there?', '- God'); // no log.
 ```
