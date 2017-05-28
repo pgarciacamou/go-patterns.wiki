@@ -6,7 +6,7 @@
 * The examples can be wrong and change at any time.
 --------
 
-All patterns using this library are constructed on the go and can be wrapped around each other.
+All patterns using this library are constructed on the go and can be wrapped around each other (see [advanced topics](#advanced-topics)).
 
 ## Creational
 
