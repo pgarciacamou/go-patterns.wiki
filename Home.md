@@ -19,6 +19,20 @@ All patterns using this library are constructed on the go and can be wrapped aro
 1. [Factory](./Factory-Pattern)
 2. [Singleton](./Singleton-Pattern)
 
+## Behavioral
+
+> Behavioral patterns focus on improving or streamlining the communication between disparate objects in a system.
+>
+> Some behavioral patterns include: Iterator, Mediator, Observer and Visitor.
+>
+> \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book/#categoriesofdesignpatterns)
+
+1. [Command](./Command-Pattern)
+2. [Mediator](./Mediator-Pattern)
+3. [Memento](./Memento-Pattern)
+4. [Publish Subscribe](./Publish-Subscribe-Pattern)
+5. [Chain of Responsibility](./Chain-of-Responsibility-Pattern)
+
 # Advance topics:
 
 1. [Wrapping Patterns](./Wrapping-Patterns)
