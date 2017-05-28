@@ -6,7 +6,26 @@
 * The examples can be wrong and change at any time.
 --------
 
-All patterns using this library are constructed on the go and can be wrapped around each other (see [advance topics](#advance-topics)).
+All patterns using this library are constructed on the go and can be wrapped around each other (see [advance topics](#advance-topics)). All the patterns take in an optional options object that is used to create the pattern. The patterns return a *builder* object which is used by other patterns for advanced functionality OR to build the pattern class.
+
+### Options [optional]
+
+1. **constructor** [Function] (optional)
+   * used as a constructor for when creating a new instance of the pattern
+2. **publics** [Object] (optional)
+   * that will be appended as the prototype of the pattern class
+   * all new instances of the pattern will have access to anything defined within the object
+3. **statics** [Object] (optional)
+   * same as *publics*, everything within this object will be appended to the pattern class.
+
+```js
+let options = {
+  constructor: function() {},
+  publics: {},
+  statics: {}
+};
+let PatternClass = pattern(options).build();
+```
 
 ## Creational
 
