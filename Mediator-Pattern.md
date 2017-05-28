@@ -60,7 +60,7 @@ let OrgChat = patterns.mediator({
 }).build();
 let orgChat = new OrgChat();
 
-orgChat.register('Asdfgh', (msg, sender) => console.log(msg, sender));
-orgChat.unregister('Asdfgh');
+orgChat.register('Human', (msg, sender) => console.log(msg, sender));
+orgChat.unregister('Human');
 orgChat.broadcast('Is anyone there?', '- God'); // no log.
 ```
