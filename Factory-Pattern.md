@@ -11,7 +11,7 @@ The most basic implementation, of all the patterns, do not require any options.
 ```js
 import patterns from 'go-patterns';
 
-let Factory = patterns.factoryBuilder().build();
+let Factory = patterns.factory().build();
 let factory = new Factory();
 factory.add('object', arg => ({test: arg}));
 
