@@ -1,11 +1,3 @@
-# WORK IN PROGRESS
-
-**NOTE:**
-
-* The documentation is still ongoing.
-* The examples can be wrong and change at any time.
---------
-
 > The Singleton pattern is thus known because it restricts instantiation of a class to a single object. Classically, the Singleton pattern can be implemented by creating a class with a method that creates a new instance of the class if one doesn't exist. In the event of an instance already existing, it simply returns a reference to that object.
 >
 > \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
@@ -60,12 +52,4 @@ console.log(collection.numOfMethods); // => 2
 console.log(collection.double(2)); // => 4
 console.log(collection.sqr(3)); // => 9
 console.log((new Collection()).numOfMethods) // => 2
-```
-
-### Advanced Use Case Example: Singleton.
-
-```js
-import patterns from 'go-patterns';
-
-
 ```
