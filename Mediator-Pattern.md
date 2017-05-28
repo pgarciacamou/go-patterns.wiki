@@ -31,3 +31,5 @@ import patterns from 'go-patterns';
 
 
 ```
+
+## Advanced Use Case Example: .
