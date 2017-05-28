@@ -8,7 +8,7 @@
 
 All patterns using this library are constructed on the go and can be wrapped around each other (see [advance topics](#advance-topics)). All the patterns take in an optional options object that is used to create the pattern. The patterns return a *builder* object which is used by other patterns for advanced functionality OR to build the pattern class.
 
-### Options [optional]
+### Options (optional)
 
 1. **constructor** [Function] (optional)
    * used as a constructor for when creating a new instance of the pattern
