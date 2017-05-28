@@ -14,7 +14,7 @@ All patterns using this library are constructed on the go and can be wrapped aro
 > 
 > Some of the patterns that fall under this category are: Constructor, Factory, Abstract, Prototype, Singleton and Builder.
 >
-> \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book/#categoriesofdesignpatterns)
+> \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
 
 1. [Factory](./Factory-Pattern)
 2. [Singleton](./Singleton-Pattern)
@@ -25,7 +25,7 @@ All patterns using this library are constructed on the go and can be wrapped aro
 >
 > Some behavioral patterns include: Iterator, Mediator, Observer and Visitor.
 >
-> \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book/#categoriesofdesignpatterns)
+> \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
 
 1. [Command](./Command-Pattern)
 2. [Mediator](./Mediator-Pattern)
