@@ -30,8 +30,8 @@ The most basic implementation, of all the patterns, do not require any options.
 ```js
 import patterns from 'go-patterns';
 
-var Mediator = patterns.mediator().build();
-var mediator = new Mediator();
+let Mediator = patterns.mediator().build();
+let mediator = new Mediator();
 
 mediator.register('toA', (msg, sender) => console.log(msg, sender));
 mediator.register('toB', (msg, sender) => console.log(msg, sender));
@@ -48,7 +48,12 @@ mediator.broadcast({ key: 'hi everyone' }, 'fromA'); // A and B get => { key: 'h
 ```js
 import patterns from 'go-patterns';
 
-
+Mediator = mediatorBuilder({
+      constructor: function(...args) {
+        constructor(...args);
+      },
+      publics: {
+        test: 'testing'
+      }
+    }).build();
 ```
-
-## Advanced Use Case Example: .
