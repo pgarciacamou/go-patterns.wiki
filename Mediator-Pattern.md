@@ -12,6 +12,14 @@
 >
 > \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
 
+In *go-patterns* the implementation of the Mediator avoids the use of some restrictions to increase flexibility and usability of the pattern across multiple scenarios. For example:
+
+1. A sender doesn't have to be registered just the receiver.
+2. Anyone can send a message, it is up to the developer to decide when and how to execute a function. 
+3. A sender can send messages to himself.
+
+If you wish to modify the behavior of the pattern, you can do so by looking at the [Customizing Patterns](./Customizing-Patterns) advanced topic.
+
 ## How to use
 
 ### Basic Use Case
@@ -21,7 +29,17 @@ The most basic implementation, of all the patterns, do not require any options.
 ```js
 import patterns from 'go-patterns';
 
+var Mediator = patterns.mediator().build();
+var mediator = new Mediator();
 
+mediator.register('toA', (msg, sender) => console.log(msg, sender));
+mediator.register('toB', (msg, sender) => console.log(msg, sender));
+
+mediator.send({ key: 'hi a' }, 'fromB', 'toA'); // => { key: 'value 1' } 'fromB'
+mediator.send({ key: 'hi b' }, 'fromA', 'toB'); // => { key: 'value 2' } 'fromA'
+mediator.send({ key: 'hi c' }, 'fromA', 'toC'); // C doesn't exist
+
+mediator.broadcast({ key: 'hi everyone' }, 'fromA'); // A and B get => { key: 'hi everyone' } 'fromA'
 ```
 
 ### Verbose Use Case
