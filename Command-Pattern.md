@@ -43,7 +43,7 @@ console.log(command.execute('stop')); // => stopped
 
 ### Advanced Use Case Example: Undo-Redo.
 
-This implementation also uses the [Customizing Patterns](../Customizing-Patterns) advanced functionality.
+This implementation also uses the [Customizing Patterns](./Customizing-Patterns) advanced functionality.
 
 ```js
 import patterns from 'go-patterns';
