@@ -59,6 +59,7 @@ collection.addMethod('notAdded', () => {});
 console.log(collection.numOfMethods); // => 2
 console.log(collection.double(2)); // => 4
 console.log(collection.sqr(3)); // => 9
+console.log((new Collection()).numOfMethods) // => 2
 ```
 
 ### Advanced Use Case Example: Singleton.
