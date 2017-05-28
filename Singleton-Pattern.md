@@ -19,7 +19,12 @@ The most basic implementation, of all the patterns, do not require any options.
 ```js
 import patterns from 'go-patterns';
 
+let Singleton = patterns.singleton().build();
+let singleton = new Singleton();
+singleton.key = 'value';
 
+console.log(new Singleton() === singleton) // => true
+console.log(singleton.key) // => value
 ```
 
 ### Verbose Use Case
@@ -27,7 +32,33 @@ import patterns from 'go-patterns';
 ```js
 import patterns from 'go-patterns';
 
+let Collection = patterns.singleton({
+  constructor: function() {
+    this.numOfMethods = 0;
+  },
+  publics: {
+    addMethod(name, fn, ctx) {
+      if(this[name] || this.numOfMethods >= Collection.maxMethods) {
+        return;
+      }
+      this[name] = (ctx && fn.bind(ctx)) || fn;
+      this.numOfMethods++;
+    }
+  },
+  statics: {
+    maxMethods: 2
+  }
+}).build();
 
+let collection = new Collection();
+
+collection.addMethod('double', x => x * 2);
+collection.addMethod('sqr', x => x * x);
+collection.addMethod('notAdded', () => {});
+
+console.log(collection.numOfMethods); // => 2
+console.log(collection.double(2)); // => 4
+console.log(collection.sqr(3)); // => 9
 ```
 
 ### Advanced Use Case Example: Singleton.
