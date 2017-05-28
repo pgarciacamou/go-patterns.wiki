@@ -53,7 +53,7 @@ let OrgChat = patterns.mediator({
     this.name = "Organization Chat";
   },
   publics: {
-    delete(name) {
+    unregister(name) {
       delete this.participants[name];
     }
   }
@@ -61,6 +61,6 @@ let OrgChat = patterns.mediator({
 let orgChat = new OrgChat();
 
 orgChat.register('Asdfgh', (msg, sender) => console.log(msg, sender));
-orgChat.delete('Asdfgh');
+orgChat.unregister('Asdfgh');
 orgChat.broadcast('Is anyone there?', '- God'); // no log.
 ```
