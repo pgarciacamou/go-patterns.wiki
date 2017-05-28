@@ -13,9 +13,10 @@ import patterns from 'go-patterns';
 
 let Factory = patterns.factory().build();
 let factory = new Factory();
-factory.add('object', arg => ({test: arg}));
-
-factory.create('product', 'testing'); // => {test: 'testing'}
+factory.add('product', function (arg) {
+  this.test = arg;
+});
+console.log(factory.create('product', 'testing')); // => { test: 'testing' }
 ```
 
 ### Verbose Use Case
