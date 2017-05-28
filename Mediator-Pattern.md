@@ -17,6 +17,7 @@ In *go-patterns* the implementation of the Mediator avoids the use of some restr
 1. A sender doesn't have to be registered just the receiver.
 2. Anyone can send a message, it is up to the developer to decide when and how to execute a function. 
 3. A sender can send messages to himself.
+4. If a receiver doesn't exist, it fails silently (does not throw an error).
 
 If you wish to modify the behavior of the pattern, you can do so by looking at the [Customizing Patterns](./Customizing-Patterns) advanced topic.
 
