@@ -29,7 +29,7 @@ let PatternClass = pattern(options).build();
 
 # Patterns
 
-There are multiple examples (usually 3) per pattern, the **examples are based on made up problems** which can be exaggerated to be mere illustrations on how to use each of the features of each pattern and the *go-patterns* library.
+There are multiple examples (usually 3) per pattern, the **examples are based on made up problems** which can be exaggerated or simplified to be mere illustrations on how to use each of the features of each pattern and the *go-patterns* library.
 
 ## Creational
 
