@@ -66,7 +66,9 @@ publishSubscribe.publish('subject', 'message'); // => message (x2)
 console.log(publishSubscribe.getNumOfSubscribers()); // => 2
 ```
 
-### Advance Use Case: using PubSub as a queue to modify the outcome. This uses the advantage of objects being passed by reference and not by value, we can modify the result because of that.
+### Advance Use Case: Queue as stream.
+
+This uses the advantage of objects being passed by reference and not by value, we can modify the result because of that.
 
 ```js
 import patterns from 'go-patterns';
