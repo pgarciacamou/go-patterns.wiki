@@ -63,6 +63,7 @@ publishSubscribe.subscribe('subject', msg => console.log(msg));
 publishSubscribe.subscribe('subject', msg => console.log(msg));
 publishSubscribe.subscribe('subject', msg => console.log(msg));
 publishSubscribe.publish('subject', 'message'); // => message (x2)
+console.log(publishSubscribe.getNumOfSubscribers()); // => 2
 ```
 
 ### Advance Use Case: .
