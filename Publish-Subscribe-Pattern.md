@@ -23,7 +23,11 @@ The most basic implementation, of all the patterns, do not require any options.
 ```js
 import patterns from 'go-patterns';
 
+let PublishSubscribe = patterns.publishSubscribe().build();
+let publishSubscribe = new PublishSubscribe();
 
+publishSubscribe.subscribe('subject', msg => console.log(msg));
+publishSubscribe.publish('subject', 'message'); // => message
 ```
 
 ### Verbose Use Case
@@ -31,7 +35,34 @@ import patterns from 'go-patterns';
 ```js
 import patterns from 'go-patterns';
 
+let PublishSubscribe = patterns.publishSubscribe({
+  constructor: function () {
+    this.subscribers = 0;
 
+    let subscribe = this.subscribe.bind(this);
+    this.subscribe = (...args) => {
+      if(this.subscribers < PublishSubscribe.maxSubscribers) {
+        subscribe(...args);
+        this.subscribers++;
+      }
+    };
+  },
+  statics: {
+    maxSubscribers: 2
+  },
+  publics: {
+    getNumOfSubscribers() {
+      return this.subscribers;
+    }
+  }
+}).build();
+
+let publishSubscribe = new PublishSubscribe();
+
+publishSubscribe.subscribe('subject', msg => console.log(msg));
+publishSubscribe.subscribe('subject', msg => console.log(msg));
+publishSubscribe.subscribe('subject', msg => console.log(msg));
+publishSubscribe.publish('subject', 'message'); // => message (x2)
 ```
 
 ### Advance Use Case: .
