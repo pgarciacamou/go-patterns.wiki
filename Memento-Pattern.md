@@ -28,7 +28,9 @@ let key = memento.add({test: 'testing'});
 console.log(memento.get(key)); // => { test: 'testing' }
 ```
 
-### Advance Use Case: Undo Redo using Memento, Command, and ChainOfResponsibility.
+### Advance Use Case: Undo Redo.
+
+Using Memento to hold a state, Command to run methods, and ChainOfResponsibility to [](./Customize-Patterns) we can build an UndoManager. [](./Wrapping-Patterns) allow us to build a pattern on top of another.
 
 ```js
 import patterns from 'go-patterns';
