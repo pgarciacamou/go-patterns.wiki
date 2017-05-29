@@ -68,7 +68,7 @@ console.log(publishSubscribe.getNumOfSubscribers()); // => 2
 
 ### Advance Use Case: Queue as a stream.
 
-This example takes advantage on 2 facts. First, subscribers are added in order. And second, JS objects are passed by reference, so we can modify the value being passed to the next subscriber.
+This example takes advantage on 2 facts. First, subscribers are added and executed in order. And second, JS objects are passed by reference, so we can modify the value being passed to the next subscriber.
 
 Subscribers being added in order,
 
