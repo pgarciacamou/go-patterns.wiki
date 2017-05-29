@@ -1,3 +1,11 @@
+# WORK IN PROGRESS
+
+**NOTE:**
+
+* The documentation is still ongoing.
+* The examples can be wrong and change at any time.
+--------
+
 > Whilst the Observer pattern is useful to be aware of, quite often in the JavaScript world, we'll find it commonly implemented using a variation known as the Publish/Subscribe pattern. Whilst very similar, there are differences between these patterns worth noting.
 >
 > The Observer pattern requires that the observer (or object) wishing to receive topic notifications must subscribe this interest to the object firing the event (the subject).
