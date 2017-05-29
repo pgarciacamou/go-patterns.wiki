@@ -30,10 +30,94 @@ console.log(memento.get(key)); // => { test: 'testing' }
 
 ### Advance Use Case: Undo Redo.
 
-Using Memento to hold a state, Command to run methods, and ChainOfResponsibility to [](./Customize-Patterns) we can build an UndoManager. [](./Wrapping-Patterns) allow us to build a pattern on top of another.
+Using Memento to hold a state, [Command](./Command-Pattern) to run methods, and ChainOfResponsibility to [Customize Patterns](./Customizing-Patterns) we can build an UndoManager. [Wrapping-Patterns](./Wrapping-Patterns) advanced functionality allows us to build a pattern on top of another.
 
 ```js
 import patterns from 'go-patterns';
 
+let { memento, command, chainOfResponsibility } = patterns;
+let UndoManager = memento(command({
+  constructor: function() {
+    this.methods = {};
+    this.state = {
+      counter: 0
+    };
+    this.pit = UndoManager.node();
 
+    let execute = this.execute.bind(this);
+    this.execute = UndoManager.chainMethods(
+      (next, ...args) => {
+        execute('run', ...args);
+        next();
+      },
+      this._onExecute.bind(this)
+    );
+
+    let add = this.add.bind(this);
+    this.add = UndoManager.chainMethods(
+      (next, method, obj) => {
+        if(typeof method !== 'string') {
+          return next();
+        }
+        this.methods[method] = obj;
+      },
+      (_, state) => add(state)
+    );
+    this.add(this.state);
+  },
+  statics: {
+    node: (index=0) => ({
+      index,
+      previous: null,
+      next: null
+    }),
+    chainMethods(...args) {
+      let ChainOfResponsibility = chainOfResponsibility().build();
+      let overloader = new ChainOfResponsibility();
+      args.reverse().forEach(overloader.add.bind(overloader));
+      return overloader.run;
+    }
+  },
+  publics: {
+    _onExecute(next, _, ...args) {
+      let o = UndoManager.node(this.add(this.state));
+      this.pit.next = o;
+      o.previous = this.pit;
+      this.pit = o;
+    },
+    run(method, ...args) {
+      return this.methods[method] && this.methods[method](this.state, ...args);
+    },
+    undo() {
+      if(this.pit.previous === null) {
+        return;
+      }
+      this.pit = this.pit.previous;
+      this._updateState();
+    },
+    redo() {
+      if(this.pit.next === null) {
+        return;
+      }
+      this.pit = this.pit.next;
+      this._updateState();
+    },
+    _updateState() {
+      this.state = this.get(this.pit.index);
+    }
+  }
+})).build();
+
+let undoManager = new UndoManager();
+undoManager.add('increase', (state, val) => {
+  state.counter += val;
+});
+undoManager.execute('increase', 1);
+console.log(undoManager.state.counter); // => 1
+undoManager.execute('increase', 1);
+console.log(undoManager.state.counter); // => 2
+undoManager.undo();
+console.log(undoManager.state.counter); // => 1
+undoManager.redo();
+console.log(undoManager.state.counter); // => 2
 ```
