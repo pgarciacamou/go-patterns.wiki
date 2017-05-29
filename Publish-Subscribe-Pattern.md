@@ -68,9 +68,7 @@ console.log(publishSubscribe.getNumOfSubscribers()); // => 2
 
 ### Advance Use Case: Queue as a stream.
 
-This example takes advantage on 2 facts. First, subscribers are added and executed in order. And second, JS objects are passed by reference, so we can modify the value being passed to the next subscriber.
-
-Subscribers being added in order,
+This example takes advantage on 2 facts. First, subscribers are added and executed as FIFO. And second, JS objects are passed by reference, so we can modify the value being passed to the next subscriber.
 
 ```js
 import patterns from 'go-patterns';
@@ -80,7 +78,7 @@ let publishSubscribe = new PublishSubscribe();
 
 publishSubscribe.subscribe('randomFilter', opts => opts.value = opts.value < 300 ? opts.value * 20 : opts.value);
 publishSubscribe.subscribe('randomFilter', opts => opts.value = opts.value > 600 ? Math.floor(opts.value / 5) : opts.value);
-publishSubscribe.subscribe('randomFilter', opts => console.log(opts.value));
+publishSubscribe.subscribe('randomFilter', opts => console.log(opts.value)); // end of the queue
 
 let stream = [645,1424,512,412,112,2,3,4];
 stream.map(value => publishSubscribe.publish('randomFilter', {value})); // => [129,284,512,412,448,40,60,80]
