@@ -8,8 +8,6 @@
 
 All patterns using this library are constructed on the go and can be wrapped around each other (see [advance topics](#advance-topics)). All the patterns take in an optional options object that is used to create the pattern. The patterns return a *builder* object which is used by other patterns for advanced functionality OR to build the pattern class.
 
-There are multiple examples (usually 3) per pattern, the **examples are based on made up problems** which can be exaggerated to be mere illustrations on how to use each of the features of each pattern and the *go-patterns* library.
-
 ### Options [Object] (optional)
 
 1. **constructor** [Function] (optional)
@@ -30,6 +28,8 @@ let PatternClass = pattern(options).build();
 ```
 
 # Patterns
+
+There are multiple examples (usually 3) per pattern, the **examples are based on made up problems** which can be exaggerated to be mere illustrations on how to use each of the features of each pattern and the *go-patterns* library.
 
 ## Creational
 
