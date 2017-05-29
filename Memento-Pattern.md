@@ -30,7 +30,7 @@ console.log(memento.get(key)); // => { test: 'testing' }
 
 ### Advance Use Case: Undo Redo.
 
-Using Memento to hold a state, [Command](./Command-Pattern) to run methods, and ChainOfResponsibility to [Customize Patterns](./Customizing-Patterns) we can build an UndoManager. [Wrapping-Patterns](./Wrapping-Patterns) advanced functionality allows us to build a pattern on top of another.
+Using *Memento* to hold a state, [Command](./Command-Pattern) to run methods, and [Chain Of Responsibility](./Chain-of-Responsibility-Pattern) to [Customize Patterns](./Customizing-Patterns) we can build an UndoManager. [Wrapping-Patterns](./Wrapping-Patterns) advanced functionality allows us to build a pattern on top of another.
 
 ```js
 import patterns from 'go-patterns';
