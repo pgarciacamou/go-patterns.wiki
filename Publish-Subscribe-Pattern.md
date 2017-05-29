@@ -66,9 +66,11 @@ publishSubscribe.publish('subject', 'message'); // => message (x2)
 console.log(publishSubscribe.getNumOfSubscribers()); // => 2
 ```
 
-### Advance Use Case: Queue as stream.
+### Advance Use Case: Queue as a stream.
 
-This uses the advantage of objects being passed by reference and not by value, we can modify the result because of that.
+This example takes advantage on 2 facts. First, subscribers are added in order. And second, JS objects are passed by reference, so we can modify the value being passed to the next subscriber.
+
+Subscribers being added in order,
 
 ```js
 import patterns from 'go-patterns';
