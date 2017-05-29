@@ -66,10 +66,18 @@ publishSubscribe.publish('subject', 'message'); // => message (x2)
 console.log(publishSubscribe.getNumOfSubscribers()); // => 2
 ```
 
-### Advance Use Case: .
+### Advance Use Case: using PubSub as a queue to modify the outcome. This uses the advantage of objects being passed by reference and not by value, we can modify the result because of that.
 
 ```js
 import patterns from 'go-patterns';
 
+let PublishSubscribe = patterns.publishSubscribe().build();
+let publishSubscribe = new PublishSubscribe();
 
+publishSubscribe.subscribe('randomFilter', opts => opts.value = opts.value < 300 ? opts.value * 20 : opts.value);
+publishSubscribe.subscribe('randomFilter', opts => opts.value = opts.value > 600 ? Math.floor(opts.value / 5) : opts.value);
+publishSubscribe.subscribe('randomFilter', opts => console.log(opts.value));
+
+let stream = [645,1424,512,412,112,2,3,4];
+stream.map(value => publishSubscribe.publish('randomFilter', {value})); // => [129,284,512,412,448,40,60,80]
 ```
