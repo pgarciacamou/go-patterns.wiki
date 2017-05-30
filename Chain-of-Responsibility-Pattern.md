@@ -6,7 +6,7 @@
 * The examples can be wrong and change at any time.
 --------
 
-> 
+> A way of passing a request between a chain of objects to find the object that can handle the request.
 >
 > \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
 
