@@ -10,7 +10,7 @@
 >
 > \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
 
-The book doesn't give an implementation or much of an introduction to this pattern, so I have to go off the road.
+The book doesn't give an implementation or much of an introduction to this pattern, so I have to go off the road. As of version 2.x of *go-patterns*, the Chain of Responsibility pattern works as a LIFO.
 
 ## How to use
 
