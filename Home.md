@@ -58,7 +58,7 @@ If you believe that a pattern is incorrect, could be simplified even further, co
 4. [Publish Subscribe](./Publish-Subscribe-Pattern)
 5. [Chain of Responsibility](./Chain-of-Responsibility-Pattern)
 
-# Advance topics:
+# Advance topics
 
 1. [Wrapping Patterns](./Wrapping-Patterns)
 2. [Creating Custom Patterns](./Creating-Custom-Patterns)
