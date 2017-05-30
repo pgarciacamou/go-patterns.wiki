@@ -6,8 +6,6 @@
 * The examples can be wrong and change at any time.
 --------
 
-If you believe that a pattern is incorrect, could be simplified even further, could be improved, needs some fixes, or it is entirely wrong, please create issues and/or PRs. If you want to add new patterns, please create a PR.
-
 All patterns using this library are constructed on the go and can be wrapped around each other (see [advance topics](#advance-topics)). All the patterns take in an optional options object that is used to create the pattern. The patterns return a *builder* object which is used by other patterns for advanced functionality OR to build the pattern class.
 
 ### Options [Object] (optional)
@@ -32,6 +30,8 @@ let PatternClass = pattern(options).build();
 # Patterns
 
 There are multiple examples (usually 3) per pattern, the **examples are based on made up problems** which can be exaggerated or simplified to be mere illustrations on how to use each of the features of each pattern and the *go-patterns* library. In other words, the example might not be a real life solution for the problem at hand.
+
+If you believe that a pattern is incorrect, could be simplified even further, could be improved, needs some fixes, or it is entirely wrong, please create issues and/or PRs. If you want to add new patterns, please create a PR.
 
 ## Creational
 
