@@ -10,6 +10,8 @@
 >
 > \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
 
+The book doesn't give an implementation or much of an introduction to this pattern, so I have to go off the road.
+
 ## How to use
 
 ### Basic Use Case
