@@ -21,9 +21,9 @@ The most basic implementation, of all the patterns, do not require any options.
 ```js
 import patterns from 'go-patterns';
 
-var ChainOfResponsibility = patterns.chainOfResponsibility().build();
-var chain = new ChainOfResponsibility();
-var result = chain
+let ChainOfResponsibility = patterns.chainOfResponsibility().build();
+let chain = new ChainOfResponsibility();
+let result = chain
   .add((next, t) => 'should not run')
   .add((next, t) => 2) // doesn't skip so this is the callback that is run.
   .add((next, t) => next()) // runs first and skips.
