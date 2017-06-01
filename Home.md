@@ -76,7 +76,7 @@ The book does not provide a definition of architectural patterns, so here is a p
 >
 > \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
 
-I believe creating a single pattern for each of them is difficult to abstract, so I created an MVW pattern that behaves almost exclusively like an MVVW pattern, except that you can modify its behavior.
+I believe creating a single pattern for each of them is difficult to abstract, so I created an MVW pattern that behaves almost exclusively like an MVVM pattern, except that you can modify its behavior.
 
 1. [MVW](./MVW-Pattern)
 
