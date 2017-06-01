@@ -1,11 +1,3 @@
-# WORK IN PROGRESS
-
-**NOTE:**
-
-* The documentation is still ongoing.
-* The examples can be wrong and change at any time.
---------
-
 > A way of passing a request between a chain of objects to find the object that can handle the request.
 >
 > \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
@@ -31,18 +23,41 @@ let result = chain
 console.log(result); // => 2
 ```
 
-### Verbose Use Case
+### Advance Use Case: Method Overloading.
 
 ```js
 import patterns from 'go-patterns';
 
+let ChainOfResponsibility = patterns.chainOfResponsibility({
+  statics: {
+    left: 1,
+    right: 2,
+    down: 3,
+    up: 4
+  }
+}).build();
 
-```
+let handleSwipe = new ChainOfResponsibility()
+  .add((next, t) => {
+    if(t.swipe_direction !== ChainOfResponsibility.left) { return next(); }
+    return "left swipe";
+  })
+  .add((next, t) => {
+    if(t.swipe_direction !== ChainOfResponsibility.right) { return next(); }
+    return "right swipe";
+  })
+  .add((next, t) => {
+    if(t.swipe_direction !== ChainOfResponsibility.down) { return next(); }
+    return "down swipe";
+  })
+  .add((next, t) => {
+    if(t.swipe_direction !== ChainOfResponsibility.up) { return next(); }
+    return "up swipe";
+  });
 
-### Advance Use Case: .
-
-```js
-import patterns from 'go-patterns';
-
-
+console.log(handleSwipe.run({ swipe_direction: ChainOfResponsibility.up })); // up swipe
+console.log(handleSwipe.run({ swipe_direction: ChainOfResponsibility.down })); // down swipe
+console.log(handleSwipe.run({ swipe_direction: ChainOfResponsibility.right })); // right swipe
+console.log(handleSwipe.run({ swipe_direction: ChainOfResponsibility.left })); // left swipe
+console.log(handleSwipe.run({ swipe_direction: 5 })); // undefined
 ```
