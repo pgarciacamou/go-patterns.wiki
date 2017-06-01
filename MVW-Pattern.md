@@ -1,4 +1,4 @@
-The MVW pattern in this library is based on proxies to resemble the MVVM Pattern.
+In order to simplify the MV* patterns, the MVW pattern in this library tries to imitate the behavior of the MVVM pattern without creating observables of any kind. This behavior is achieved through the use of "proxies" (getters and setters) that will take care of updating the model and vise versa.
 
 ## How to use
 
