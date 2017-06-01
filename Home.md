@@ -58,6 +58,28 @@ If you believe that a pattern is incorrect, could be simplified even further, co
 4. [Publish Subscribe](./Publish-Subscribe-Pattern)
 5. [Chain of Responsibility](./Chain-of-Responsibility-Pattern)
 
+## Structural
+
+> Structural patterns are concerned with object composition and typically identify simple ways to realize relationships between different objects. They help ensure that when one part of a system changes, the entire structure of the system doesn't need to do the same. They also assist in recasting parts of the system which don't fit a particular purpose into those that do.
+>
+> Patterns that fall under this category include: Decorator, Facade, Flyweight, Adapter and Proxy.
+>
+> \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
+
+1. [Flyweight](./Flyweight-Pattern)
+
+## Architectural
+
+The book does not provide a definition of architectural patterns, so here is a paraphrased sentence:
+
+> Architectural design patterns encourage improved application organization through a separation of concerns.
+>
+> \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
+
+I believe creating a single pattern for each of them is difficult to abstract, so I created an MVW pattern that behaves almost exclusively like an MVVW pattern, except that you can modify its behavior.
+
+1. [MVW](./MVW-Pattern)
+
 # Advance topics
 
 1. [Wrapping Patterns](./Wrapping-Patterns)
