@@ -6,7 +6,9 @@
 * The examples can be wrong and change at any time.
 --------
 
-All patterns using this library are constructed on the go and can be wrapped around each other (see [advance topics](#advance-topics)). All the patterns take in an optional options object that is used to create the pattern. The patterns return a *builder* object which is used by other patterns for advanced functionality OR to build the pattern class.
+All patterns are constructed on the *go* and can be wrapped around each other (see [advance topics](#advance-topics)). All the patterns take in an optional options object that is used to create the pattern. The patterns return a *builder* object which is used by other patterns for advanced functionality OR to build the pattern class.
+
+I realize that the pattern implementations in this library are very shallow and basic but that is the idea, something simple and trustworthy.
 
 ### Options [Object] (optional)
 
