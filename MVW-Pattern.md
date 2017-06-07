@@ -55,6 +55,8 @@ let mvw = new MVW();
 // Unfortunately, observing properties within an object can
 // be very expensive, so this pattern just observe the first
 // level of the model, anything else is not received.
+//
+// add() creates a new entry in the model
 mvw.add('test', {
   // will update the value from undefined to 'init'
   // running the stack of callbacks once.
@@ -77,6 +79,8 @@ mvw.add('test', {
   // the view that should update the model.
   handleViewUpdate(setValue) {}
 });
+
+mvw.model.test = 'some value';
 ```
 
 ### Advance Use Case: Using events to update the model.
@@ -85,7 +89,7 @@ mvw.add('test', {
 import patterns from 'go-patterns';
 
 let MVW = patterns.mvw().build();
-let mvw = new MVW();
+let app = new MVW();
 
 function dispatchEvent(element, eventName, eventData) {
   var ev = document.createEvent("Event");
@@ -94,7 +98,7 @@ function dispatchEvent(element, eventName, eventData) {
   element.dispatchEvent(ev);
 }
 
-mvw.add('state', {
+app.add('state', {
   defaultValue: 1,
   modelWillUpdate(newVal, oldVal) {
     document.body.classlist.remove("state-" + oldVal);
@@ -102,7 +106,7 @@ mvw.add('state', {
   },
   handleViewUpdate(setValue) {
     document.body.addEventListener('click', function () {
-      setValue(mvw.model.test.state + 1);
+      setValue(app.model.state + 1);
     }, false);
   }
 });
