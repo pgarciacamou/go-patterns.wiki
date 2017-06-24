@@ -1,2 +1,2 @@
-- [Patterns](/)
-  - [Chain Of Responsibility](/Chain-of-Responsibility-Pattern)
+- [Patterns](https://github.com/pgarciacamou/go-patterns/wiki)
+  - [Chain Of Responsibility](https://github.com/pgarciacamou/go-patterns/wiki/Chain-of-Responsibility-Pattern)
