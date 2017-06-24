@@ -16,4 +16,5 @@
   - [Wrapping Patterns](https://github.com/pgarciacamou/go-patterns/wiki/Wrapping-Patterns)
   - [Create New Patterns](https://github.com/pgarciacamou/go-patterns/wiki/Creating-Custom-Patterns)
   - [Customizing Patterns](https://github.com/pgarciacamou/go-patterns/wiki/Customizing-Patterns)
-- Glosary
+- Glossary
+- License
