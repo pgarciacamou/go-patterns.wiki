@@ -1,2 +1,3 @@
 - [Patterns](https://github.com/pgarciacamou/go-patterns/wiki)
-  - [Chain Of Responsibility](https://github.com/pgarciacamou/go-patterns/wiki/Chain-of-Responsibility-Pattern)
+  - Creational
+    - [Chain Of Responsibility](https://github.com/pgarciacamou/go-patterns/wiki/Chain-of-Responsibility-Pattern)
