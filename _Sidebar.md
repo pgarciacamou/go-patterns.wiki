@@ -1,3 +1,19 @@
-- [Patterns](https://github.com/pgarciacamou/go-patterns/wiki)
-  - Creational
-    - [Chain Of Responsibility](https://github.com/pgarciacamou/go-patterns/wiki/Chain-of-Responsibility-Pattern)
+- [Home](https://github.com/pgarciacamou/go-patterns/wiki)
+- [Creational](https://github.com/pgarciacamou/go-patterns/wiki#creational)
+  - [Factory](https://github.com/pgarciacamou/go-patterns/wiki/Factory-Pattern)
+  - [Singleton](https://github.com/pgarciacamou/go-patterns/wiki/Singleton-Pattern)
+- [Behavioral](https://github.com/pgarciacamou/go-patterns/wiki#behavioral)
+  - [Command](https://github.com/pgarciacamou/go-patterns/wiki/Command-Pattern)
+  - [Mediator](https://github.com/pgarciacamou/go-patterns/wiki/Mediator-Pattern)
+  - [Memento](https://github.com/pgarciacamou/go-patterns/wiki/Memento-Pattern)
+  - [Publish Subscribe](https://github.com/pgarciacamou/go-patterns/wiki/Publish-Subscribe-Pattern)
+  - [Chain of Responsibility](https://github.com/pgarciacamou/go-patterns/wiki/Chain-of-Responsibility-Pattern)
+- [Structural](https://github.com/pgarciacamou/go-patterns/wiki#structural)
+  - Flyweight
+- [Architectural](https://github.com/pgarciacamou/go-patterns/wiki#architectural)
+  - [MVW](https://github.com/pgarciacamou/go-patterns/wiki/MVW-Pattern)
+- [Advanced Topics](https://github.com/pgarciacamou/go-patterns/wiki#advance-topics)
+  - [Wrapping Patterns](https://github.com/pgarciacamou/go-patterns/wiki/Wrapping-Patterns)
+  - [Create New Patterns](https://github.com/pgarciacamou/go-patterns/wiki/Creating-Custom-Patterns)
+  - [Customizing Patterns](https://github.com/pgarciacamou/go-patterns/wiki/Customizing-Patterns)
+- Glosary
