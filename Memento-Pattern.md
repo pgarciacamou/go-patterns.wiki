@@ -58,11 +58,13 @@ let UndoManager = memento(command({
     this.add(this.state);
   },
   statics: {
-    node: (index=0) => ({
-      index,
-      previous: null,
-      next: null
-    }),
+    node(index=0) {
+      return {
+        index,
+        previous: null,
+        next: null
+      };
+    },
     chainMethods(...args) {
       let ChainOfResponsibility = chainOfResponsibility().build();
       let overloader = new ChainOfResponsibility();
