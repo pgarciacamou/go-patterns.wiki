@@ -27,9 +27,9 @@ mvw.add('test', {
   modelDidUpdate(val) {
     console.log(val);
   },
-  // handle view update will run once
-  // to set up even listeners to update the model
-  // it receives a callback that is used to update
+  // handleViewUpdate() runs once at the beginning.
+  // Use this method to set up event listeners to update the model.
+  // This method receives a callback that can be used to update
   // the value of the prop within the model.
   handleViewUpdate(setValue) {
     let times = 3;
