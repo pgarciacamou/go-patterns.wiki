@@ -27,7 +27,8 @@ let options = {
   publics: {},
   statics: {}
 };
-let PatternClass = pattern(options).build();
+let Pattern = pattern(options).build();
+let instance = new Pattern();
 ```
 
 # Patterns
