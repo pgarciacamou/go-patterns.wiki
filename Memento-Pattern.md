@@ -20,6 +20,28 @@ let key = memento.add({test: 'testing'});
 console.log(memento.get(key)); // => { test: 'testing' }
 ```
 
+### Verbose Use Case
+
+```js
+import patterns from 'go-patterns';
+
+let OrgChat = patterns.mediator({
+  constructor: function() {
+    this.name = "Organization Chat";
+  },
+  publics: {
+    unregister(name) {
+      delete this.participants[name];
+    }
+  }
+}).build();
+let orgChat = new OrgChat();
+
+orgChat.register('Human', (msg, sender) => console.log(msg, sender));
+orgChat.unregister('Human');
+orgChat.broadcast('Is anyone there?', '- God'); // no log.
+```
+
 ### Advance Use Case: Undo Redo.
 
 Using the *Memento* Pattern to hold a state, the [Command Pattern](./Command-Pattern) to run methods, and the [Chain Of Responsibility Pattern](./Chain-of-Responsibility-Pattern) to [Customize Patterns](./Customizing-Patterns) we can build an UndoManager. [Wrapping-Patterns](./Wrapping-Patterns) advanced functionality allows us to build a pattern on top of another.
