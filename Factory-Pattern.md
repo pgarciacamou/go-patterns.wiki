@@ -39,7 +39,7 @@ let CarFactory = patterns.factory({
     this.factoryLocation = location;
   },
   publics: {
-    getFactoryName: function() {
+    getFactoryName() {
       return `${this.factoryName} #${this.factoryId}`;
     }
   },
