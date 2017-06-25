@@ -17,4 +17,4 @@
   - [Create New Patterns](https://github.com/pgarciacamou/go-patterns/wiki/Creating-Custom-Patterns)
   - [Customizing Patterns](https://github.com/pgarciacamou/go-patterns/wiki/Customizing-Patterns)
 - Glossary
-- License
+- [License](https://github.com/pgarciacamou/go-patterns/blob/master/LICENSE)
