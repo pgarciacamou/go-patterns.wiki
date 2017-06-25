@@ -22,9 +22,11 @@ import patterns from 'go-patterns';
 let Flyweight = patterns.flyweight().build();
 let flyweight = new Flyweight();
 let someObject = flyweight.create('someObject', { test: 'testing' });
+let sameObject = flyweight.create('someObject', { test: 'should not overwrite previous object' });
 
 console.log(flyweight.flyweights['someObject'].test); // testing
 console.log(flyweight.flyweights['someObject'] === someObject); // true
+console.log(flyweight.flyweights['someObject'] === sameObject); // true
 ```
 
 ### Verbose Use Case
@@ -32,32 +34,5 @@ console.log(flyweight.flyweights['someObject'] === someObject); // true
 ```js
 import patterns from 'go-patterns';
 
-let Collection = patterns.singleton({
-  constructor: function() {
-    this.numOfMethods = 0;
-  },
-  publics: {
-    addMethod(name, fn, ctx) {
-      if(this[name] || this.numOfMethods >= Collection.maxMethods) {
-        return;
-      }
-      this[name] = (ctx && fn.bind(ctx)) || fn;
-      this.numOfMethods++;
-    }
-  },
-  statics: {
-    maxMethods: 2
-  }
-}).build();
 
-let collection = new Collection();
-
-collection.addMethod('double', x => x * 2);
-collection.addMethod('sqr', x => x * x);
-collection.addMethod('notAdded', () => {});
-
-console.log(collection.numOfMethods); // => 2
-console.log(collection.double(2)); // => 4
-console.log(collection.sqr(3)); // => 9
-console.log((new Collection()).numOfMethods) // => 2
 ```
