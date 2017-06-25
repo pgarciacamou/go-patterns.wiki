@@ -31,8 +31,30 @@ console.log(flyweight.flyweights['someObject'] === sameObject); // true
 
 ### Verbose Use Case
 
+This little example shows memoization with a factorial algorithm using flyweight.
+
 ```js
 import patterns from 'go-patterns';
 
+let FactorialMemoizationFlyweight = patterns.flyweight({
+  constructor: function() {
+    // shadowing
+    this.create = this.create.bind(this);
+  },
+  publics: {
+    heuristic(val) {
+      return this.flyweights[`${val}`] = this.flyweights[`${val}`] || this.factorial(val);
+    },
+    factorial(val) {
+      if(val <= 1) return 1;
+      return val * this.factorial(val - 1);
+    }
+  }
+}).build();
 
+factorialMemoizationFlyweight = new FactorialMemoizationFlyweight();
+
+[2, 3, 4, 4].forEach(factorialMemoizationFlyweight.create);
+
+console.log(factorialMemoizationFlyweight.flyweights); // { '2': 2, '3': 6, '4': 24 }
 ```
