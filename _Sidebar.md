@@ -1,5 +1,5 @@
 - [Home](https://github.com/pgarciacamou/go-patterns/wiki)
-- [Background](https://github.com/pgarciacamou/go-patterns/wiki#background)
+- [Background](https://github.com/pgarciacamou/go-patterns/wiki/Background)
 - [Creational](https://github.com/pgarciacamou/go-patterns/wiki#creational)
   - [Factory](https://github.com/pgarciacamou/go-patterns/wiki/Factory-Pattern)
   - [Singleton](https://github.com/pgarciacamou/go-patterns/wiki/Singleton-Pattern)
