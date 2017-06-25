@@ -9,7 +9,7 @@
   - [Publish Subscribe](https://github.com/pgarciacamou/go-patterns/wiki/Publish-Subscribe-Pattern)
   - [Chain of Responsibility](https://github.com/pgarciacamou/go-patterns/wiki/Chain-of-Responsibility-Pattern)
 - [Structural](https://github.com/pgarciacamou/go-patterns/wiki#structural)
-  - Flyweight
+  - [Flyweight](https://github.com/pgarciacamou/go-patterns/wiki/Flyweight-Pattern)
 - [Architectural](https://github.com/pgarciacamou/go-patterns/wiki#architectural)
   - [MVW](https://github.com/pgarciacamou/go-patterns/wiki/MVW-Pattern)
 - [Advanced Topics](https://github.com/pgarciacamou/go-patterns/wiki#advance-topics)
