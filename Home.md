@@ -85,6 +85,8 @@ I believe creating a single pattern for each of them is difficult to abstract, s
 
 # Advance topics
 
+Abstracting the patterns can have drawbacks as is the fact that not every pattern implementation in this library will be attractive to you or behave the way you want them to behave. Because of that, I designed this library thinking in future aggregations and enhancements by simply making the core functionality available from the outside. This way you can build your own patterns or improve the ones that are already there.
+
 1. [Wrapping Patterns](./Wrapping-Patterns)
 2. [Creating Custom Patterns](./Creating-Custom-Patterns)
 3. [Customizing Patterns](./Customizing-Patterns)
