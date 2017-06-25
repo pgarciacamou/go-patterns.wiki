@@ -24,9 +24,9 @@ let flyweight = new Flyweight();
 let someObject = flyweight.create('someObject', { test: 'testing' });
 let sameObject = flyweight.create('someObject', { test: 'should not overwrite previous object' });
 
-console.log(flyweight.flyweights['someObject'].test); // testing
-console.log(flyweight.flyweights['someObject'] === someObject); // true
-console.log(flyweight.flyweights['someObject'] === sameObject); // true
+console.log(flyweight.flyweights['someObject'].test); // => testing
+console.log(flyweight.flyweights['someObject'] === someObject); // => true
+console.log(flyweight.flyweights['someObject'] === sameObject); // => true
 ```
 
 ### Verbose Use Case
@@ -56,5 +56,7 @@ factorialMemoizationFlyweight = new FactorialMemoizationFlyweight();
 
 [2, 3, 4, 4].forEach(factorialMemoizationFlyweight.create);
 
-console.log(factorialMemoizationFlyweight.flyweights); // { '2': 2, '3': 6, '4': 24 }
+console.log(factorialMemoizationFlyweight.flyweights); // => { '2': 2, '3': 6, '4': 24 }
 ```
+
+### Advanced 
