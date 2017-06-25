@@ -59,4 +59,52 @@ factorialMemoizationFlyweight = new FactorialMemoizationFlyweight();
 console.log(factorialMemoizationFlyweight.flyweights); // => { '2': 2, '3': 6, '4': 24 }
 ```
 
-### Advanced 
+### Advanced Use Case: Heavy Object Initialization.
+
+```js
+import patterns from 'go-patterns';
+
+function HeavyObjectInitialization(value) {
+  this.data = value;
+  this.store = [];
+  for(var i = 0; i < value; i++) {
+    this.store.push((i + 1) * Math.random());
+  }
+}
+
+let LightObjectCreation = patterns.flyweight({
+  constructor: function() {
+    // this overrides the default object.
+    this.flyweights = [];
+  },
+  publics: {
+    heuristic(params) {
+      return this.find(params) || this.construct(params);
+    },
+    construct(params) {
+      var heavyObject = new HeavyObjectInitialization(params.data);
+      this.flyweights.push(heavyObject);
+      return heavyObject;
+    },
+    find(params) {
+      for(var i = 0, l = this.flyweights.length; i < l; i++) {
+        if(this.flyweights[i].data === params.data) {
+          return this.flyweights[i];
+        }
+      }
+      return null;
+    }
+  }
+}).build();
+
+let lightObjectCreation = new LightObjectCreation();
+
+lightObjectCreation.create({
+  data: 2 // dummy specific data
+});
+lightObjectCreation.create({
+  data: 2 // dummy specific data
+});
+
+console.log(lightObjectCreation.flyweights); // => [ HeavyObjectInitialization { data: 2, store: [ 0.39935513992626603, 1.7727831649111456 ] } ]
+```
