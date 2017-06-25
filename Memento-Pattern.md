@@ -25,21 +25,22 @@ console.log(memento.get(key)); // => { test: 'testing' }
 ```js
 import patterns from 'go-patterns';
 
-let OrgChat = patterns.mediator({
-  constructor: function() {
-    this.name = "Organization Chat";
+let Memento = patterns.memento({
+  constructor: function () {
+    this.ids = 0;
   },
   publics: {
-    unregister(name) {
-      delete this.participants[name];
+    store(obj) {
+      obj.__id__ = this.ids++;
+      return this.add(obj);
     }
   }
 }).build();
-let orgChat = new OrgChat();
 
-orgChat.register('Human', (msg, sender) => console.log(msg, sender));
-orgChat.unregister('Human');
-orgChat.broadcast('Is anyone there?', '- God'); // no log.
+let memento = new Memento();
+let key = memento.store({test: 'testing'});
+
+console.log(memento.get(key)); // => { test: 'testing', __id__: 0 }
 ```
 
 ### Advance Use Case: Undo Redo.
