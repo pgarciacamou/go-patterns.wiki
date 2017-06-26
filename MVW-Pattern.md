@@ -13,7 +13,7 @@ I realize that the pattern's implementation is very shallow and basic but that i
 `add(propertyName, propertyOptions)` Method to add properties into the model. This method creates a getter and a setter used as proxies to update the model.
   * `propertyName` (type: String).
   * `propertyOptions` (type: Object):
-    * `shouldModelUpdate()` Used to evaluate if the model should be updated.
+    * `shouldModelUpdate()` Runs every time before updating the model, it should return true or false and it is used to evaluate if the model should be updated.
     * `modelWillUpdate()` Called before the model is updated.
     * `modelDidUpdate()` Called after the model was updated.
     * `handleViewUpdate(propertySetter)` Called once for every new property added into the model.
