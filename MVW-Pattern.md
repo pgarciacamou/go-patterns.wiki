@@ -16,7 +16,8 @@ I realize that the pattern's implementation is very shallow and basic but that i
     * `shouldModelUpdate()` Used to evaluate if the model should be updated
     * `modelWillUpdate()` Called before the model is updated
     * `modelDidUpdate()` Called after the model was updated
-    * `handleViewUpdate(propertySetter)` Called once for every new property added into the model. It receives a setter that allows to update the model, this method is usefull for when attaching event listeners or any other view related handlers that should update the model upon change.
+    * `handleViewUpdate(propertySetter)` Called once for every new property added into the model.
+      * `propertySetter` (type: Function) Setter that allows updating the model, this method is useful for when attaching event listeners or any other view related handlers that should update the model upon change.
 
 ## Examples 
 
