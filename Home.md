@@ -19,7 +19,7 @@ I realize that the pattern implementations in this library are very shallow and 
    * that will be appended as the prototype of the pattern class
    * all new instances of the pattern will have access to anything defined within the object
 3. **statics** [Object] (optional)
-   * same as *publics*, everything within this object will be appended to the pattern class.
+   * same as *publics* but everything within this object will be appended to the class rather than the prototype.
 
 ```js
 let options = {
