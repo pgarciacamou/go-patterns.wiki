@@ -6,6 +6,20 @@ The book doesn't give an implementation or much of an introduction to this patte
 
 ## How to use
 
+### Instance Properties
+
+`mementos` (type: Array) Stores the objects added.
+
+### Instance Methods
+
+`add(memento)` Stores a new object in the mementos array and returns a number (index if the object in the array).
+  * `memento` (type: Object) Will be stringified to be stored.
+
+`get(id)` Returns the parsed object from the string stored previously.
+  * `id` (type: Number) Index of the stored memento. If the index doesn't exist, it will throw an unhandeled error.
+
+## Examples
+
 ### Basic Use Case
 
 The most basic implementation, of all the patterns, do not require any options.
