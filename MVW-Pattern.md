@@ -10,13 +10,13 @@ I realize that the pattern's implementation is very shallow and basic but that i
 
 ### Instance Methods
 
-`add(propertyName, propertyOptions)` => Method to add properties into the model. This method creates a getter and a setter used as proxies to update the model.
+`add(propertyName, propertyOptions)` Method to add properties into the model. This method creates a getter and a setter used as proxies to update the model.
   * `propertyName` (type: String)
   * `propertyOptions` (type: Object):
-    * `shouldModelUpdate()` => used to evaluate if the model should be updated
-    * `modelWillUpdate()` => called before the model is updated
-    * `modelDidUpdate()` => called after the model was updated
-    * `handleViewUpdate(propertySetter)` => called once for every new property added into the model. It receives a setter that allows to update the model, this method is usefull for when attaching event listeners or any other view related handlers that should update the model upon change.
+    * `shouldModelUpdate()` Used to evaluate if the model should be updated
+    * `modelWillUpdate()` Called before the model is updated
+    * `modelDidUpdate()` Called after the model was updated
+    * `handleViewUpdate(propertySetter)` Called once for every new property added into the model. It receives a setter that allows to update the model, this method is usefull for when attaching event listeners or any other view related handlers that should update the model upon change.
 
 ## Examples 
 
