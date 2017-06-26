@@ -16,7 +16,7 @@ The book doesn't give an implementation or much of an introduction to this patte
   * `methodDefinition(next, arg1, arg2, ...)` (type: Function) Method that is executed and the result will be returned to whoever runs the chain.
     * `next()` (type: Function) if executed, it will continue with the next method in the chain until there are no more.
 
-`run(arg1, arg2, ...)` Executes methods within the chain.
+`run(...args)` Executes methods within the chain.
   * `args` List of arguments passed to the methods.
 
 `count()` Returns the number of methods in the chain.
