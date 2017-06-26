@@ -4,6 +4,12 @@
 
 ## How to use
 
+### Instance Methods
+
+`destroy()` Will delete the instance, allowing to create a new instance on the next time called. 
+
+## Examples
+
 ### Basic Use Case
 
 The most basic implementation, of all the patterns, do not require any options.
