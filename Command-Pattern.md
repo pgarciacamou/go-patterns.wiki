@@ -4,6 +4,14 @@
 
 ## How to use
 
+### Instance Methods
+
+`execute(methodName, ...args)` Runs a method within the instance. If a method doesn't exist it will return undefined.
+  * `methodName` (type: String) Method that will be executed.
+  * `args` List of arguments passed to the method being executed.
+
+## Examples
+
 ### Basic Use Case
 
 The most basic implementation, of all the patterns, do not require any options.
