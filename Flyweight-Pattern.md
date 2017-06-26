@@ -12,6 +12,17 @@
 
 ## How to use
 
+### Instance Properties
+
+`flyweights` (type: Object) Key-value pair list with the objects added.
+
+### Instance Methods
+
+`create(...args)`
+`heuristic(name, obj)`
+
+## Examples
+
 ### Basic Use Case
 
 The most basic implementation, of all the patterns, do not require any options.
