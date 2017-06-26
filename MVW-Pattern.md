@@ -7,6 +7,7 @@ I realize that the pattern's implementation is very shallow and basic but that i
 ### API
 
 `model` => Type: Object.
+
 `add(propertyName, propertyOptions)` => Method to add properties into the model. This method creates a set of getters and setters used to update the model.
   * `propertyOptions`:
     * `shouldModelUpdate()` => used to evaluate if the model should be updated
