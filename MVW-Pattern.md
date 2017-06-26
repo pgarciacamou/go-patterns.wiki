@@ -6,16 +6,16 @@ I realize that the pattern's implementation is very shallow and basic but that i
 
 ### Instance Properties
 
-`model` (type: Object)
+`model` (type: Object).
 
 ### Instance Methods
 
 `add(propertyName, propertyOptions)` Method to add properties into the model. This method creates a getter and a setter used as proxies to update the model.
-  * `propertyName` (type: String)
+  * `propertyName` (type: String).
   * `propertyOptions` (type: Object):
-    * `shouldModelUpdate()` Used to evaluate if the model should be updated
-    * `modelWillUpdate()` Called before the model is updated
-    * `modelDidUpdate()` Called after the model was updated
+    * `shouldModelUpdate()` Used to evaluate if the model should be updated.
+    * `modelWillUpdate()` Called before the model is updated.
+    * `modelDidUpdate()` Called after the model was updated.
     * `handleViewUpdate(propertySetter)` Called once for every new property added into the model.
       * `propertySetter` (type: Function) Setter that allows updating the model, this method is useful for when attaching event listeners or any other view related handlers that should update the model upon change.
 
