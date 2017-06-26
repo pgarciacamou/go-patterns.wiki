@@ -8,6 +8,34 @@
 
 ## How to use
 
+### Instance Properties
+
+`topics` (type: Object) Contains all the topics with the subscribers.
+
+### Instance Methods
+
+All the methods are chainable, meaning they return the instance of the pattern itself.
+
+`subscribe(topic, subscriber)` Will create a topic and append the subscriber to the list.
+  * `topic` (type: String) Name of the topic.
+  * `subscriber` (type: Function) Method to be executed when publishing the specified topic.
+
+`unsubscribe(topic, subscriber)` Removes the subscriber from the topic queue but does not delete the queue.
+  * `topic` (type: String) Name of the topic.
+  * `subscriber` (type: Function) Method to be removed.
+
+`publish(topic, ...data)` Sends data to everyone subscribed to the topic (if any).
+  * `topic` (type: String) Name of the topic.
+  * `data` (type: Anything) List of data to be sent to the subscribers of the specified topic.
+
+`count(topic)` Returns the number of subscribers to a specific topic.
+  * `topic` (type: String) Name of the topic.
+
+`_getSubscribers(topic)` [private] Method used to get the list of subscribers for a specific topic.
+  * `topic` (type: String) Name of the topic.
+
+## Examples
+
 ### Basic Use Case
 
 The most basic implementation, of all the patterns, do not require any options.
