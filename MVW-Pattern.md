@@ -2,9 +2,13 @@ In order to simplify the MV* patterns, the MVW pattern in this library tries to 
 
 I realize that the pattern's implementation is very shallow and basic but that is the idea, something simple and trustworthy. Else you could jump to a more robust architecture as is React, Backbone, Polymer or maybe even just Observables polyfill.
 
-## Instance Properties and Methods
+## Usage
+
+### Instance Properties
 
 `model` (type: Object).
+
+### Instance Methods
 
 `add(propertyName, propertyOptions)` => Method to add properties into the model. This method creates a getter and a setter used as proxies to update the model.
   * `propertyName` (type: String)
