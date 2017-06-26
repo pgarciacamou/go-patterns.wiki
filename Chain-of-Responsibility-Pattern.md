@@ -13,10 +13,11 @@ The book doesn't give an implementation or much of an introduction to this patte
 ### Instance Methods
 
 `add(methodDefinition)` Pushes methods into the `chain` array.
-  * `methodDefinition` (type: Function).
+  * `methodDefinition(next, arg1, arg2, ...)` (type: Function) Method that is executed and the result will be returned to whoever runs the chain.
+    * `next()` (type: Function) if executed, it will continue with the next method in the chain until there are no more.
 
-`run(arg1, arg2, ...)` Executes the chain.
-  * `args` List of arguments passed through the chain.
+`run(arg1, arg2, ...)` Executes methods within the chain.
+  * `args` List of arguments passed to the methods.
 
 `count()` Returns the number of methods in the chain.
 
