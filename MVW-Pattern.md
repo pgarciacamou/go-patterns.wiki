@@ -9,6 +9,7 @@ I realize that the pattern's implementation is very shallow and basic but that i
 `model` (type: Object).
 
 `add(propertyName, propertyOptions)` => Method to add properties into the model. This method creates a getter and a setter used as proxies to update the model.
+  * `propertyName` (type: String)
   * `propertyOptions` (type: Object):
     * `shouldModelUpdate()` => used to evaluate if the model should be updated
     * `modelWillUpdate()` => called before the model is updated
