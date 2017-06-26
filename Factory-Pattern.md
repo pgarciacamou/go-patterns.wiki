@@ -4,6 +4,22 @@
 
 ## How to use
 
+### Instance Properties
+
+`__classes` (type: Object) [private] Object that holds all the constructors.
+
+### Instance Methods
+
+`add(name, constructor)` Will attach a new constructor to the __classes object based on the string. Throws error if the name is repeated.
+  * `name` (type: String) Alias to be given to the constructor in the __classes object.
+  * `constructor` (type: Function) Used to create new instances.
+
+`create(name, ...args)` Will create a new instance from the constructor.
+  * `name` (type: String) Alias of the constructor to be instantiated.
+  * `args` (type: Anything) Arguments to be passed to the constructor.
+
+## Examples
+
 ### Basic Use Case
 
 The most basic implementation, of all the patterns, do not require any options.
