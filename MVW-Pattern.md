@@ -2,7 +2,7 @@ In order to simplify the MV* patterns, the MVW pattern in this library tries to 
 
 I realize that the pattern's implementation is very shallow and basic but that is the idea, something simple and trustworthy. Else you could jump to a more robust architecture as is React, Backbone, Polymer or maybe even just Observables polyfill.
 
-## API
+## Instance Properties and Methods
 
 `model` (type: Object).
 
