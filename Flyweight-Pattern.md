@@ -19,6 +19,7 @@
 ### Instance Methods
 
 `create(...args)`
+
 `heuristic(name, obj)`
 
 ## Examples
