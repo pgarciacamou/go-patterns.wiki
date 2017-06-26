@@ -15,6 +15,29 @@ If you wish to modify the behavior of the pattern, you can do so by looking at t
 
 ## How to use
 
+### Instance Properties
+
+`participants` (type: Object) Registered participants.
+
+### Instance Methods.
+
+`register(name, method)` Adds a participant to the list.
+  * `name` (type: String) Name of the participant to register.
+  * `method` (type: Function) Method that is to be executed upon a message sent to that particular participant.
+
+`send(message, from, to)` Sends a message to a specific registered participant.
+  * `message` (type: Anything) Data to be sent to the participants.
+  * `from` (type: String) Name of the sender.
+  * `to` (type: String) Name of the receiver.
+
+`broadcast(message, from)` Sends a "message" to all registered participants.
+  * `message` (type: Anything) Data to be sent to the participants.
+  * `from` (type: String) Name of the registered participant.
+
+`count()` Returns the number of registered participants.
+
+## Examples
+
 ### Basic Use Case
 
 The most basic implementation, of all the patterns, do not require any options.
