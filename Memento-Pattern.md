@@ -8,7 +8,7 @@ The book doesn't give an implementation or much of an introduction to this patte
 
 ### Instance Properties
 
-`mementos` (type: Array) Stores the objects added.
+`mementos` (type: Array) Stores the stringified objects.
 
 ### Instance Methods
 
