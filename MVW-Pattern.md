@@ -6,7 +6,7 @@ I realize that the pattern's implementation is very shallow and basic but that i
 
 ### Instance Properties
 
-`model` (type: Object).
+`model` (type: Object)
 
 ### Instance Methods
 
