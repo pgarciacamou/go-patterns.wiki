@@ -26,7 +26,7 @@ All the methods are chainable, meaning they return the instance of the pattern i
 
 `publish(topic, ...data)` Sends data to everyone subscribed to the topic (if any).
   * `topic` (type: String) Name of the topic.
-  * `data` (type: Anything) List of data to be sent to the subscribers of the specified topic.
+  * `data` (type: Anything) Arguments to be sent to the subscribers of the specified topic.
 
 `count(topic)` Returns the number of subscribers to a specific topic.
   * `topic` (type: String) Name of the topic.
