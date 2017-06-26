@@ -2,9 +2,7 @@ In order to simplify the MV* patterns, the MVW pattern in this library tries to 
 
 I realize that the pattern's implementation is very shallow and basic but that is the idea, something simple and trustworthy. Else you could jump to a more robust architecture as is React, Backbone, Polymer or maybe even just Observables polyfill.
 
-## How to use
-
-### API
+## API
 
 `model` (type: Object).
 
@@ -15,6 +13,8 @@ I realize that the pattern's implementation is very shallow and basic but that i
     * `modelWillUpdate()` => called before the model is updated
     * `modelDidUpdate()` => called after the model was updated
     * `handleViewUpdate(propertySetter)` => called once for every new property added into the model. It receives a setter that allows to update the model, this method is usefull for when attaching event listeners or any other view related handlers that should update the model upon change.
+
+## Examples 
 
 ### Basic Use Case
 
