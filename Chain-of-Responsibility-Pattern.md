@@ -8,17 +8,19 @@ The book doesn't give an implementation or much of an introduction to this patte
 
 ### Instance Properties
 
-`chain` (type: Array). Contains all the methods added to the instance.
+`chain` (type: Array) Contains all the methods added to the instance.
 
 ### Instance Methods
 
-`add(method)`
+`add(methodDefinition)` Pushes methods into the `chain` array.
+  * `methodDefinition` (type: Function).
 
-`run(args)`
+`run(arg1, arg2, ...)` Executes the chain.
+  * `args` List of arguments passed through the chain.
 
-`count()`
+`count()` Returns the number of methods in the chain.
 
-`contains()`
+`contains(methodDefinition)` Returns true if the method is found in the `chain` array.
 
 ## Examples
 
