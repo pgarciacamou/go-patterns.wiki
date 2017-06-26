@@ -6,6 +6,22 @@ The book doesn't give an implementation or much of an introduction to this patte
 
 ## How to use
 
+### Instance Properties
+
+`chain` (type: Array). Contains all the methods added to the instance.
+
+### Instance Methods
+
+`add(method)`
+
+`run(args)`
+
+`count()`
+
+`contains()`
+
+## Examples
+
 ### Basic Use Case
 
 The most basic implementation, of all the patterns, do not require any options.
