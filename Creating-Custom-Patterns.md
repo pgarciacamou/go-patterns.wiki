@@ -15,11 +15,14 @@ let unrepeatedNumbersBuilder = patterns.createNew(options => {
   }
 
   function UnrepeatedNumbers(...args) {
-    options.constructor.apply(this, args);
     this._prevNumbers = [];
     for(let lB = this.lowerBound, uB = this.upperBound; lB <= uB; lB++) {
       this._prevNumbers.push(lB);
     }
+
+    // This needs to be done at the end because the user could want to overwrite
+    // the functionality of the pattern in different ways.
+    options.constructor.apply(this, args);
   }
 
   UnrepeatedNumbers.prototype.lowerBound = 0;
