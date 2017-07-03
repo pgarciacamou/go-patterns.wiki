@@ -46,18 +46,32 @@ The most basic implementation, of all the patterns, do not require any options.
 
 ```js
 import patterns from 'go-patterns';
-
 let Mediator = patterns.mediator().build();
 let mediator = new Mediator();
 
 mediator.register('toA', (msg, sender) => console.log(msg, sender));
 mediator.register('toB', (msg, sender) => console.log(msg, sender));
 
-mediator.send({ key: 'hi a' }, 'fromB', 'toA'); // => { key: 'value 1' } 'fromB'
-mediator.send({ key: 'hi b' }, 'fromA', 'toB'); // => { key: 'value 2' } 'fromA'
-mediator.send({ key: 'hi c' }, 'fromA', 'toC'); // C doesn't exist
+mediator.send({
+  message: { key: 'hi a' },
+  from: 'fromB',
+  to: 'toA'
+}); // => { key: 'value 1' } 'fromB'
+mediator.send({
+  message: { key: 'hi b' },
+  from: 'fromA',
+  to: 'toB'
+}); // => { key: 'value 2' } 'fromA'
+mediator.send({
+  message: { key: 'hi c' },
+  from: 'fromA',
+  to: 'toC'
+}); // C doesn't exist
 
-mediator.broadcast({ key: 'hi everyone' }, 'fromA'); // A and B get => { key: 'hi everyone' } 'fromA'
+mediator.broadcast({
+  message: { key: 'hi everyone' },
+  from: 'fromA'
+}); // A and B get => { key: 'hi everyone' } 'fromA'
 ```
 
 ### Verbose Use Case
@@ -79,5 +93,8 @@ let orgChat = new OrgChat();
 
 orgChat.register('Human', (msg, sender) => console.log(msg, sender));
 orgChat.unregister('Human');
-orgChat.broadcast('Is anyone there?', '- God'); // no log.
+orgChat.broadcast({
+  message: 'Is anyone there?',
+  from: 'God'
+}); // no log.
 ```
