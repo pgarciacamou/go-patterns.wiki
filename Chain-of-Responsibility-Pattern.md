@@ -2,7 +2,7 @@
 >
 > \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
 
-The book doesn't give an implementation or much of an introduction to this pattern, so I have to go off the road. As of version 3.x of *go-patterns*, the Chain of Responsibility pattern will work as a FIFO, contrary to LIFO which is the current behavior.
+The book doesn't give an implementation or much of an introduction to this pattern, so I have to go off the road. As of version 3.x of *go-patterns*, the Chain of Responsibility pattern works as a FIFO queue, contrary to LIFO which was the behavior on 2.x and bellow.
 
 ## How to use
 
