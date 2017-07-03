@@ -46,6 +46,7 @@ The most basic implementation, of all the patterns, do not require any options.
 
 ```js
 import patterns from 'go-patterns';
+
 let Mediator = patterns.mediator().build();
 let mediator = new Mediator();
 
