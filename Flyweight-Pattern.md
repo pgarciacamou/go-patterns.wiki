@@ -18,9 +18,13 @@
 
 ### Instance Methods
 
-`create(...args)`
+`create(name, creator, ...args)` Creates new instances based on a heuristic.
+  * `name` (type: String) Alias of the new object to be created.
+  * `creator` (type: Object or Function) Value of the new object, if it is a function it will be executed with the arguments passed.
+  * `args` (type: Anything) Arguments that only matter if the `creator is a function. These will be passed as arguments.
 
-`heuristic(name, obj)`
+`heuristic(name)` Returns true to create a new instance.
+  * `name` (type: String) Alias of the new object to be created.
 
 ## Examples
 
