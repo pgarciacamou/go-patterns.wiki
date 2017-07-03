@@ -25,14 +25,16 @@ If you wish to modify the behavior of the pattern, you can do so by looking at t
   * `name` (type: String) Name of the participant to register.
   * `method` (type: Function) Method that is to be executed upon a message sent to that particular participant.
 
-`send(message, from, to)` Sends a message to a specific registered participant.
-  * `message` (type: Anything) Data to be sent to the participants.
-  * `from` (type: String) Name of the sender.
-  * `to` (type: String) Name of the receiver.
+`send(options)` Sends a message to a specific registered participant.
+  * `options` (type: Object)
+  * `options.message` (type: Anything) Data to be sent to the participants.
+  * `options.from` (type: String) Name of the sender.
+  * `options.to` (type: String) Name of the receiver.
 
-`broadcast(message, from)` Sends a "message" to all registered participants.
-  * `message` (type: Anything) Data to be sent to the participants.
-  * `from` (type: String) Name of the registered participant.
+`broadcast(options)` Sends a "message" to all registered participants.
+  * `options` (type: Object)
+  * `options.message` (type: Anything) Data to be sent to the participants.
+  * `options.from` (type: String) Name of the registered participant.
 
 `count()` Returns the number of registered participants.
 
