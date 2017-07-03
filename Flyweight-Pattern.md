@@ -58,7 +58,7 @@ let FactorialMemoizationFlyweight = patterns.flyweight({
     this.create = this.create.bind(this);
   },
   publics: {
-    heuristic(val) {
+    create(val) {
       return this.flyweights[`${val}`] = this.flyweights[`${val}`] || this.factorial(val);
     },
     factorial(val) {
