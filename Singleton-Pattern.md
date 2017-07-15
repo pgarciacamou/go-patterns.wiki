@@ -15,10 +15,10 @@
 The most basic implementation, of all the patterns, do not require any options.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
-let Singleton = patterns.singleton().build();
-let singleton = new Singleton();
+var Singleton = patterns.singleton().build();
+var singleton = new Singleton();
 singleton.key = 'value';
 
 console.log(new Singleton() === singleton) // => true
@@ -28,9 +28,9 @@ console.log(singleton.key) // => value
 ### Verbose Use Case
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
-let Collection = patterns.singleton({
+var Collection = patterns.singleton({
   constructor: function() {
     this.numOfMethods = 0;
   },
@@ -48,7 +48,7 @@ let Collection = patterns.singleton({
   }
 }).build();
 
-let collection = new Collection();
+var collection = new Collection();
 
 collection.addMethod('double', x => x * 2);
 collection.addMethod('sqr', x => x * x);
