@@ -14,13 +14,13 @@ I realize that the pattern implementations in this library are very shallow and 
    * same as *publics* but everything within this object will be appended to the class rather than the prototype.
 
 ```js
-let options = {
+var options = {
   constructor: function() {},
   publics: {},
   statics: {}
 };
-let Pattern = pattern(options).build();
-let instance = new Pattern();
+var Pattern = pattern(options).build();
+var instance = new Pattern();
 ```
 
 # Patterns
