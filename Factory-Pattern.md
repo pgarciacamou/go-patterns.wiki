@@ -25,10 +25,10 @@
 The most basic implementation, of all the patterns, do not require any options.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
-let Factory = patterns.factory().build();
-let factory = new Factory();
+var Factory = patterns.factory().build();
+var factory = new Factory();
 factory.add('product', function (arg) {
   this.test = arg;
 });
@@ -38,7 +38,7 @@ console.log(factory.create('product', 'testing')); // => { test: 'testing' }
 ### Verbose Use Case
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
 class Car {
   constructor(vin, make, type) {
@@ -48,7 +48,7 @@ class Car {
   }
 }
 
-let CarFactory = patterns.factory({
+var CarFactory = patterns.factory({
   constructor: function(id, name, location) {
     this.factoryName = name;
     this.factoryId = id;
@@ -76,9 +76,9 @@ class Mazda3 extends Car {
   }
 }
 
-let mazdaFactory = new CarFactory(1, 'Mazda', 'San Diego, CA, United States');
+var mazdaFactory = new CarFactory(1, 'Mazda', 'San Diego, CA, United States');
 mazdaFactory.add('mazda3', Mazda3);
-let yourMazda = mazdaFactory.create('mazda3', 'vin1', CarFactory.carTypes.sedan, 4);
+var yourMazda = mazdaFactory.create('mazda3', 'vin1', CarFactory.carTypes.sedan, 4);
 
 console.log(mazdaFactory.getFactoryName());
 // => Mazda #1
@@ -89,13 +89,13 @@ console.log(yourMazda);
 ### Advanced Use Case Example: Factory of factories.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
-let { factory } = patterns;
-let CarFactory = factory().build();
-let FactoryOfCarFactories = factory().build();
+var { factory } = patterns;
+var CarFactory = factory().build();
+var FactoryOfCarFactories = factory().build();
 
-let factoryOfCarFactories = new FactoryOfCarFactories();
+var factoryOfCarFactories = new FactoryOfCarFactories();
 factoryOfCarFactories.add('car-factory', CarFactory);
 
 class Civic {
@@ -104,7 +104,7 @@ class Civic {
   }
 }
 
-let honda = factoryOfCarFactories.create('car-factory');
+var honda = factoryOfCarFactories.create('car-factory');
 honda.add('civic', Civic);
 
 console.log(honda.create('civic', 'vin2')); // => Civic { vin: 'vin2' }
