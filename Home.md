@@ -8,7 +8,7 @@ I realize that the pattern implementations in this library are very shallow and 
    * used as a constructor for when creating a new instance of the pattern
    * note: [arrow functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) and [method definitions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Method_definitions) do not work as they do not have a prototype property.
 2. **publics** [Object] (optional)
-   * methods that will be appended as the prototype of the pattern class
+   * methods or props that will be appended as the prototype of the pattern class
    * all new instances of the pattern will have access to anything defined within the object
 3. **statics** [Object] (optional)
    * same as *publics* but everything within this object will be appended to the class rather than the prototype.
