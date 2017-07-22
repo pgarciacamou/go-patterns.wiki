@@ -27,7 +27,7 @@ var instance = new Pattern();
 
 Before we begin, please feel free to contribute to the core library as I'm open to any constructive ideas to improve it. That means, if the wiki is wrong, or you want to add new patterns, or you have questions, or if you believe that a pattern is incorrect, could be simplified even further, could be improved, needs some fixes, or it is entirely wrong, please create an issue and/or PR.
 
-Now, there are multiple examples (usually 3) per pattern, most **examples are based on made up problems** which can be exaggerated or simplified to function as mere illustrations on how to use each of the features of the pattern at hand and the *go-patterns* library. In other words, the example might not be a real life solution for the problem illustrated.
+Now, there are multiple examples (usually 3) per pattern, the **examples are based on made up problems** which can be exaggerated or simplified to function as mere illustrations on how to use each of the features of the pattern at hand and the *go-patterns* library. In other words, the example might not be a real life solution for the problem illustrated.
 
 ## Creational
 
