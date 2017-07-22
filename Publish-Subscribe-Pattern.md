@@ -41,7 +41,7 @@ All the methods are chainable, meaning they return the instance of the pattern i
 The most basic implementation, of all the patterns, do not require any options.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
 var PublishSubscribe = patterns.publishSubscribe().build();
 var publishSubscribe = new PublishSubscribe();
@@ -53,7 +53,7 @@ publishSubscribe.publish('subject', 'message'); // => message
 ### Verbose Use Case
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
 var PublishSubscribe = patterns.publishSubscribe({
   constructor: function () {
@@ -91,7 +91,7 @@ console.log(publishSubscribe.getNumOfSubscribers()); // => 2
 This example takes advantage on 2 facts. First, subscribers are added and executed as FIFO. And second, JS objects are passed by reference, so we can modify the value being passed to the next subscriber.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
 var PublishSubscribe = patterns.publishSubscribe().build();
 var publishSubscribe = new PublishSubscribe();
