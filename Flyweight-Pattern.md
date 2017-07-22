@@ -25,12 +25,12 @@
 The most basic implementation, of all the patterns, do not require any options.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
-let Flyweight = patterns.flyweight().build();
-let flyweight = new Flyweight();
-let someObject = flyweight.create('someObject', { test: 'testing' });
-let sameObject = flyweight.create('someObject', { test: 'should not overwrite previous object' });
+var Flyweight = patterns.flyweight().build();
+var flyweight = new Flyweight();
+var someObject = flyweight.create('someObject', { test: 'testing' });
+var sameObject = flyweight.create('someObject', { test: 'should not overwrite previous object' });
 
 console.log(flyweight.flyweights['someObject'].test); // => testing
 console.log(flyweight.flyweights['someObject'] === someObject); // => true
@@ -42,9 +42,9 @@ console.log(flyweight.flyweights['someObject'] === sameObject); // => true
 This little example shows memoization with a factorial algorithm using flyweight.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
-let FactorialMemoizationFlyweight = patterns.flyweight({
+var FactorialMemoizationFlyweight = patterns.flyweight({
   constructor: function() {
     // shadowing
     this.create = this.create.bind(this);
@@ -70,7 +70,7 @@ console.log(factorialMemoizationFlyweight.flyweights); // => { '2': 2, '3': 6, '
 ### Advanced Use Case: Heavy Object Initialization.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
 function HeavyObjectInitialization(value) {
   this.data = value;
@@ -80,7 +80,7 @@ function HeavyObjectInitialization(value) {
   }
 }
 
-let LightObjectCreation = patterns.flyweight({
+var LightObjectCreation = patterns.flyweight({
   constructor: function() {
     // this overrides the default object.
     this.flyweights = [];
@@ -105,7 +105,7 @@ let LightObjectCreation = patterns.flyweight({
   }
 }).build();
 
-let lightObjectCreation = new LightObjectCreation();
+var lightObjectCreation = new LightObjectCreation();
 
 lightObjectCreation.create({
   data: 2 // dummy specific data
