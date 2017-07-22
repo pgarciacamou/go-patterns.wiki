@@ -1,6 +1,6 @@
 To create a new pattern for your own stack, you can use the `createNew` method that is shipped with the go-patterns API. This helper is in charge of 99% of the dynamic inheritance, the other 1% needs to be taken care within the pattern's implementation. Take a look at previously created patterns, you will notice that `createNew` is simply called `createPatternBuilder` within the library. This is the core functionality of go-patterns and it is exactly why the patterns need to be abstracted.
 
-`createNew` takes in a function that needs to return the pattern's constructor. With this, `createNew` will then return a "_builder_" object which will either extend the pattern's constructor when the pattern is built or use to wrap around other patterns. 
+`createNew` takes in a function that needs to return the pattern's constructor. With this, `createNew` will then return a "_builder_" object which will be used to, either, extend the pattern's constructor when the pattern is built or use for [advanced functionality, to wrap around other patterns](https://github.com/pgarciacamou/go-patterns/wiki/Wrapping-Patterns). 
 
 For example, let's create a pattern that for some reason returns a random unrepeated integer from 0 to 100, but this pattern can be extended to also update those limits:
 
