@@ -30,11 +30,11 @@ The book doesn't give an implementation or much of an introduction to this patte
 The most basic implementation, of all the patterns, do not require any options.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
-let ChainOfResponsibility = patterns.chainOfResponsibility().build();
-let chain = new ChainOfResponsibility();
-let result = chain
+var ChainOfResponsibility = patterns.chainOfResponsibility().build();
+var chain = new ChainOfResponsibility();
+var result = chain
   .add((next, t) => next()) // runs first and skips.
   .add((next, t) => 2) // doesn't skip so this is the callback that is run.
   .add((next, t) => 'should not run')
@@ -45,9 +45,9 @@ console.log(result); // => 2
 ### Advance Use Case: Method Overloading.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
-let ChainOfResponsibility = patterns.chainOfResponsibility({
+var ChainOfResponsibility = patterns.chainOfResponsibility({
   statics: {
     left: 1,
     right: 2,
@@ -56,7 +56,7 @@ let ChainOfResponsibility = patterns.chainOfResponsibility({
   }
 }).build();
 
-let handleSwipe = new ChainOfResponsibility()
+var handleSwipe = new ChainOfResponsibility()
   .add((next, t) => {
     if(t.swipe_direction !== ChainOfResponsibility.left) { return next(); }
     return "left swipe";
