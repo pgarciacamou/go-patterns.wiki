@@ -19,8 +19,8 @@ The most basic implementation, of all the patterns, do not require any options.
 ```js
 import patterns from 'go-patterns';
 
-let Command = patterns.command().build();
-let command = new Command();
+var Command = patterns.command().build();
+var command = new Command();
 command.run = () => 'running';
 console.log(command.execute('run')); // => running
 ```
@@ -30,13 +30,13 @@ console.log(command.execute('run')); // => running
 ```js
 import patterns from 'go-patterns';
 
-let Command = patterns.command({
+var Command = patterns.command({
   publics: {
     run: () => 'running',
     stop: () => 'stopped'
   }
 }).build();
-let command = new Command();
+var command = new Command();
 console.log(command.execute('run')); // => running
 console.log(command.execute('stop')); // => stopped
 ```
@@ -48,13 +48,13 @@ This implementation also uses the [Customizing Patterns](./Customizing-Patterns)
 ```js
 import patterns from 'go-patterns';
 
-let UndoManager = patterns.command({
+var UndoManager = patterns.command({
   constructor: function() {
     this.pit = new UndoManager.Node();
     this.methods = {};
 
     // shadow original method
-    let execute = this.execute.bind(this);
+    var execute = this.execute.bind(this);
     this.execute = (...args) => {
       execute('run', ...args);
       this._onExecute(...args);
@@ -67,13 +67,13 @@ let UndoManager = patterns.command({
       this.next = null;
     },
     implementsIUndoRedo: (function () {
-      let IUndoRedo = ['run', 'undo', 'redo'];
+      var IUndoRedo = ['run', 'undo', 'redo'];
       return obj => IUndoRedo.map(method => obj[method] instanceof Function).reduce((a, b) => a && b);
     })()
   },
   publics: {
     _onExecute(...args) {
-      let pit = new UndoManager.Node(args);
+      var pit = new UndoManager.Node(args);
       pit.previous = this.pit;
       this.pit.next = pit;
       this.pit = pit;
@@ -90,7 +90,7 @@ let UndoManager = patterns.command({
       if(this.pit.previous === null) {
         return;
       }
-      let methodName = this.pit.data[0];
+      var methodName = this.pit.data[0];
       this.methods[methodName] && this.methods[methodName].undo.apply(null, this.pit.data.slice(1));
       this.pit = this.pit.previous;
     },
@@ -99,14 +99,14 @@ let UndoManager = patterns.command({
         return;
       }
       this.pit = this.pit.next;
-      let methodName = this.pit.data[0];
+      var methodName = this.pit.data[0];
       this.methods[methodName] && this.methods[methodName].redo.apply(null, this.pit.data.slice(1));
     }
   }
 }).build();
-let undoManager = new UndoManager();
+var undoManager = new UndoManager();
 
-let x = 0;
+var x = 0;
 undoManager.add('increaseCounterBy', {
   run: (val) => x += val,
   redo: (val) => x += val,
