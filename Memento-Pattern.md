@@ -25,7 +25,7 @@ The book doesn't give an implementation or much of an introduction to this patte
 The most basic implementation, of all the patterns, do not require any options.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
 var Memento = patterns.memento().build();
 var memento = new Memento();
@@ -37,7 +37,7 @@ console.log(memento.get(key)); // => { test: 'testing' }
 ### Verbose Use Case
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
 var Memento = patterns.memento({
   constructor: function () {
@@ -62,7 +62,7 @@ console.log(memento.get(key)); // => { test: 'testing', __id__: 0 }
 Using the *Memento* Pattern to hold a state, the [Command Pattern](./Command-Pattern) to run methods, and the [Chain Of Responsibility Pattern](./Chain-of-Responsibility-Pattern) to [Customize Patterns](./Customizing-Patterns) we can build an UndoManager. [Wrapping-Patterns](./Wrapping-Patterns) advanced functionality allows us to build a pattern on top of another.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
 var { memento, command, chainOfResponsibility } = patterns;
 var UndoManager = memento(command({
