@@ -1,4 +1,4 @@
-All patterns are constructed on the *go* and can be wrapped around each other (see [advance topics](#advance-topics)). All the patterns take in an optional options object that is used to create the pattern. The patterns return a *builder* object which is used by other patterns for advanced functionality OR to build the pattern class.
+All patterns are constructed on the *go* and can be wrapped around each other (see [advance topics](#advance-topics)). All the patterns take in an optional options object that is used to create the pattern. The patterns return a *builder* object which is used to build the pattern class OR by other patterns for advanced functionality.
 
 I realize that the pattern implementations in this library are very shallow and basic but that is the idea, something simple and trustworthy.
 
@@ -25,9 +25,9 @@ var instance = new Pattern();
 
 # Patterns
 
-There are multiple examples (usually 3) per pattern, the **examples are based on made up problems** which can be exaggerated or simplified to be mere illustrations on how to use each of the features of each pattern and the *go-patterns* library. In other words, the example might not be a real life solution for the problem at hand.
+Before we begin, please feel free to contribute to the core library as I'm open to any constructive ideas to improve it. That means, if the wiki is wrong, or you want to add new patterns, or you have questions, or if you believe that a pattern is incorrect, could be simplified even further, could be improved, needs some fixes, or it is entirely wrong, please create an issue and/or PR.
 
-Please feel free to contribute to the core library. If you want to add new patterns, or you have questions, or if you believe that a pattern is incorrect, could be simplified even further, could be improved, needs some fixes, or it is entirely wrong, please create an issue and/or PR.
+Now, there are multiple examples (usually 3) per pattern, most **examples are based on made up problems** which can be exaggerated or simplified to function as mere illustrations on how to use each of the features of the pattern at hand and the *go-patterns* library. In other words, the example might not be a real life solution for the problem illustrated.
 
 ## Creational
 
