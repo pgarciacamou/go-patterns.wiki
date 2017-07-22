@@ -17,7 +17,7 @@
 The most basic implementation, of all the patterns, do not require any options.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
 var Command = patterns.command().build();
 var command = new Command();
@@ -28,7 +28,7 @@ console.log(command.execute('run')); // => running
 ### Verbose Use Case
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
 var Command = patterns.command({
   publics: {
@@ -46,7 +46,7 @@ console.log(command.execute('stop')); // => stopped
 This implementation also uses the [Customizing Patterns](./Customizing-Patterns) advanced functionality, which requires you to fully understand how a pattern inner implementation works to be able to modify it. This UndoManager could extend go-patterns as an extra pattern, which you can see in [Creating Custom Patterns](./Creating-Custom-Patterns).
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
 var UndoManager = patterns.command({
   constructor: function() {
