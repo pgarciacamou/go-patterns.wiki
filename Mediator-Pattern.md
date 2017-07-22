@@ -47,8 +47,8 @@ The most basic implementation, of all the patterns, do not require any options.
 ```js
 import patterns from 'go-patterns';
 
-let Mediator = patterns.mediator().build();
-let mediator = new Mediator();
+var Mediator = patterns.mediator().build();
+var mediator = new Mediator();
 
 mediator.register('toA', (msg, sender) => console.log(msg, sender));
 mediator.register('toB', (msg, sender) => console.log(msg, sender));
@@ -80,7 +80,7 @@ mediator.broadcast({
 ```js
 import patterns from 'go-patterns';
 
-let OrgChat = patterns.mediator({
+var OrgChat = patterns.mediator({
   constructor: function() {
     this.name = "Organization Chat";
   },
@@ -90,7 +90,7 @@ let OrgChat = patterns.mediator({
     }
   }
 }).build();
-let orgChat = new OrgChat();
+var orgChat = new OrgChat();
 
 orgChat.register('Human', (msg, sender) => console.log(msg, sender));
 orgChat.unregister('Human');
