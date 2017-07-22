@@ -45,7 +45,7 @@ If you wish to modify the behavior of the pattern, you can do so by looking at t
 The most basic implementation, of all the patterns, do not require any options.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
 var Mediator = patterns.mediator().build();
 var mediator = new Mediator();
@@ -78,7 +78,7 @@ mediator.broadcast({
 ### Verbose Use Case
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
 var OrgChat = patterns.mediator({
   constructor: function() {
