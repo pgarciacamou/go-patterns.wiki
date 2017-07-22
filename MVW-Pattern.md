@@ -26,10 +26,10 @@ I realize that the pattern's implementation is very shallow and basic but that i
 The most basic implementation, of all the patterns, do not require any options.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
-let MVW = patterns.mvw().build();
-let mvw = new MVW();
+var MVW = patterns.mvw().build();
+var mvw = new MVW();
 
 mvw.add('test', {
   defaultValue: 'init', // => init
@@ -41,7 +41,7 @@ mvw.add('test', {
   // This method receives a callback that can be used to update
   // the value of the prop within the model.
   handleViewUpdate(setValue) {
-    let times = 3;
+    var times = 3;
     setTimeout(function loop() {
       setValue(times); // => 3 2 1
       if(--times > 0) setTimeout(loop, 0);
@@ -58,10 +58,10 @@ mvw.model.test.value = 0; // => 0
 ### Verbose Use Case
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
-let MVW = patterns.mvw().build();
-let mvw = new MVW();
+var MVW = patterns.mvw().build();
+var mvw = new MVW();
 
 // Unfortunately, observing properties within an object can
 // be very expensive, so this pattern just observe the first
@@ -97,10 +97,10 @@ mvw.model.test = 'some value';
 ### Advance Use Case: Using events to update the model.
 
 ```js
-import patterns from 'go-patterns';
+var patterns = require('go-patterns');
 
-let MVW = patterns.mvw().build();
-let app = new MVW();
+var MVW = patterns.mvw().build();
+var app = new MVW();
 
 function dispatchEvent(element, eventName, eventData) {
   var ev = document.createEvent("Event");
