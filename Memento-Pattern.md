@@ -27,9 +27,9 @@ The most basic implementation, of all the patterns, do not require any options.
 ```js
 import patterns from 'go-patterns';
 
-let Memento = patterns.memento().build();
-let memento = new Memento();
-let key = memento.add({test: 'testing'});
+var Memento = patterns.memento().build();
+var memento = new Memento();
+var key = memento.add({test: 'testing'});
 
 console.log(memento.get(key)); // => { test: 'testing' }
 ```
@@ -39,7 +39,7 @@ console.log(memento.get(key)); // => { test: 'testing' }
 ```js
 import patterns from 'go-patterns';
 
-let Memento = patterns.memento({
+var Memento = patterns.memento({
   constructor: function () {
     this.ids = 0;
   },
@@ -51,8 +51,8 @@ let Memento = patterns.memento({
   }
 }).build();
 
-let memento = new Memento();
-let key = memento.store({test: 'testing'});
+var memento = new Memento();
+var key = memento.store({test: 'testing'});
 
 console.log(memento.get(key)); // => { test: 'testing', __id__: 0 }
 ```
@@ -64,8 +64,8 @@ Using the *Memento* Pattern to hold a state, the [Command Pattern](./Command-Pat
 ```js
 import patterns from 'go-patterns';
 
-let { memento, command, chainOfResponsibility } = patterns;
-let UndoManager = memento(command({
+var { memento, command, chainOfResponsibility } = patterns;
+var UndoManager = memento(command({
   constructor: function() {
     this.methods = {};
     this.state = {
@@ -73,7 +73,7 @@ let UndoManager = memento(command({
     };
     this.pit = UndoManager.node();
 
-    let execute = this.execute.bind(this);
+    var execute = this.execute.bind(this);
     this.execute = UndoManager.chainMethods(
       (next, ...args) => {
         execute('run', ...args);
@@ -82,7 +82,7 @@ let UndoManager = memento(command({
       this._onExecute.bind(this)
     );
 
-    let add = this.add.bind(this);
+    var add = this.add.bind(this);
     this.add = UndoManager.chainMethods(
       (next, method, obj) => {
         if(typeof method !== 'string') {
@@ -103,15 +103,15 @@ let UndoManager = memento(command({
       };
     },
     chainMethods(...args) {
-      let ChainOfResponsibility = chainOfResponsibility().build();
-      let overloader = new ChainOfResponsibility();
+      var ChainOfResponsibility = chainOfResponsibility().build();
+      var overloader = new ChainOfResponsibility();
       args.reverse().forEach(overloader.add.bind(overloader));
       return overloader.run;
     }
   },
   publics: {
     _onExecute(next, _, ...args) {
-      let o = UndoManager.node(this.add(this.state));
+      var o = UndoManager.node(this.add(this.state));
       this.pit.next = o;
       o.previous = this.pit;
       this.pit = o;
@@ -139,7 +139,7 @@ let UndoManager = memento(command({
   }
 })).build();
 
-let undoManager = new UndoManager();
+var undoManager = new UndoManager();
 undoManager.add('increase', (state, val) => {
   state.counter += val;
 });
