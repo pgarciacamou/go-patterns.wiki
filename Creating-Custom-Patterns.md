@@ -20,6 +20,7 @@ let unrepeatedNumbersBuilder = patterns.createNew(options => {
       this._prevNumbers.push(lB);
     }
 
+    // ** Last 1% of dynamic inheritance mentioned above.
     // This needs to be done at the end because the user could want to overwrite
     // the functionality of the pattern in different ways.
     options.constructor.apply(this, args);
