@@ -43,8 +43,8 @@ The most basic implementation, of all the patterns, do not require any options.
 ```js
 import patterns from 'go-patterns';
 
-let PublishSubscribe = patterns.publishSubscribe().build();
-let publishSubscribe = new PublishSubscribe();
+var PublishSubscribe = patterns.publishSubscribe().build();
+var publishSubscribe = new PublishSubscribe();
 
 publishSubscribe.subscribe('subject', msg => console.log(msg));
 publishSubscribe.publish('subject', 'message'); // => message
@@ -55,11 +55,11 @@ publishSubscribe.publish('subject', 'message'); // => message
 ```js
 import patterns from 'go-patterns';
 
-let PublishSubscribe = patterns.publishSubscribe({
+var PublishSubscribe = patterns.publishSubscribe({
   constructor: function () {
     this.subscribers = 0;
 
-    let subscribe = this.subscribe.bind(this);
+    var subscribe = this.subscribe.bind(this);
     this.subscribe = (...args) => {
       if(this.subscribers < PublishSubscribe.maxSubscribers) {
         subscribe(...args);
@@ -77,7 +77,7 @@ let PublishSubscribe = patterns.publishSubscribe({
   }
 }).build();
 
-let publishSubscribe = new PublishSubscribe();
+var publishSubscribe = new PublishSubscribe();
 
 publishSubscribe.subscribe('subject', msg => console.log(msg));
 publishSubscribe.subscribe('subject', msg => console.log(msg));
@@ -93,13 +93,13 @@ This example takes advantage on 2 facts. First, subscribers are added and execut
 ```js
 import patterns from 'go-patterns';
 
-let PublishSubscribe = patterns.publishSubscribe().build();
-let publishSubscribe = new PublishSubscribe();
+var PublishSubscribe = patterns.publishSubscribe().build();
+var publishSubscribe = new PublishSubscribe();
 
 publishSubscribe.subscribe('randomFilter', opts => opts.value = opts.value < 300 ? opts.value * 20 : opts.value);
 publishSubscribe.subscribe('randomFilter', opts => opts.value = opts.value > 600 ? Math.floor(opts.value / 5) : opts.value);
 publishSubscribe.subscribe('randomFilter', opts => console.log(opts.value)); // end of the queue
 
-let stream = [645,1424,512,412,112,2,3,4];
+var stream = [645,1424,512,412,112,2,3,4];
 stream.map(value => publishSubscribe.publish('randomFilter', {value})); // => [129,284,512,412,448,40,60,80]
 ```
