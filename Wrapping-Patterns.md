@@ -67,6 +67,8 @@ var mySingletonFactoryInstance = new SingletonFactory();
 
 Easy, right? Now, you might think that the building of a pattern is then completely recursive, but it is not recursion as the build method is not called for every pattern but once. Remember, the `build()` method assumes that the builder object has everything it needs within the options.
 
+### Dynamic Inheritance and Wrapping Functionality
+
 Now, how does the dynamic inheritance work? Well, it builds the pattern by inheriting from the options passed, meaning that the last pattern wrapping everything is the furthest most child.
 
 And you can see that the dynamic inheritance works like a charm:
@@ -76,13 +78,13 @@ mySingletonFactoryInstance instanceof SingletonFactory; // => true
 mySingletonFactoryInstance instanceof SomeFunctionConstructor; // => true
 ```
 
-Notice that the Factory was never actually built in that example, it was simply used as a basic __mean to an end__. So what if we needed to check if the instance was a child of Factory? There is still one thing you could do:
+Notice that the Factory was never actually built in the example above, it was simply used as a basic *mean to an end*. So what if we needed to check if the instance was a child of Factory? There is still one thing you could do:
 
 ```js
 mySingletonFactoryInstance instanceof factoryBuilder.constructor; // => true
 ```
 
-Just do not be fooled by this, as it can lead you to believe that the pattern is already constructed, but it is still missing the static properties. Which raises the question; what if I still need to create the factory before the singleton, will I no longer be able to create the SingletonFactory? Well, as long as you have a hold on the builder object, you can pass it around and use it to create whatever meets your goals.
+But do not be fooled by this, as it can lead you to believe that the pattern is already constructed, but it is still missing the static properties. Which raises the question; what if I still need to create the factory before the singleton, will I no longer be able to create the SingletonFactory? Well, as long as you have a hold on the builder object, you can pass it around and use it to create whatever you require.
 
 For example, if we were to have the following code instead:
 
@@ -114,6 +116,17 @@ mySingletonFactoryInstance instanceof SomeFunctionConstructor; // => true
 mySingletonFactoryInstance instanceof Factory; // => true
 ```
 
-**NOTE:** We basically used the `factoryBuilder` object to create two patterns, that is the `Factory` and the `SingletonFactory`. Be aware that using the same builder object to build multiple patterns has a very big caveat! The `build()` method does something extremely important, and that is: extending the `statics` object into the pattern's constructor. In this case, we just built to patterns that have the same static options.
+**Be aware: using the same builder object to build multiple patterns, has an unfortunate side effect!** The `build()` method has just one task to do, which is extremely important, and that is: extending the `statics` object into the pattern's constructor of the pattern being built. In this case, we just built two patterns that have the same static options, which might not be what was intended in the first place.
 
-One last thing, all this time I've mentioned that the builder object contains everything needed to build the pattern, but in reality, it contains anything needed in case it is needed to wrap it with a different pattern, meaning that it does not use the options within the object and actually holds a closure to each of the options needed. In other words, if you were to replace the options within the builder object, it wouldn't matter, but if you modify any of the options, as they point to the same object, it will be reflected in the pattern's definition.
+Remember, when wrapping patterns, only the innermost pattern's prototype will contain everything within the **publics** object, while on the other hand, only the outermost pattern's constructor **should** contain everything within the **statics** object. This was designed this way because of the nature of "prototype" object in JavaScript.
+
+A way to get around this could be to manipulate the options manually like this:
+
+```js
+var SingletonFactory = patterns.singleton(Object.assign(
+  factoryBuilder,
+  { statics: { /* ... */ } }
+)).build();
+```
+
+One last thing, all this time I've mentioned that the builder object contains everything needed to build the pattern, but in reality, it contains anything needed to wrap patterns on top of each other, meaning that it does not use the options within the builder object but actually holds a closure to each of the options needed. In other words, if you were to replace the options within the builder object, it wouldn't matter, but if you modify any of the options, as they point to the same object, it will be reflected in the pattern's definition.
