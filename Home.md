@@ -13,7 +13,7 @@ I realize that the pattern implementations in this library are very shallow and 
    * when wrapping patterns (see [advanced functionality](https://github.com/pgarciacamou/go-patterns/wiki/Wrapping-Patterns)) the **publics** properties extend the innermost pattern prototype only.
 3. **statics** [Object] (optional)
    * same as *publics* but everything within this object will be appended to the class rather than the prototype.
-   * when wrapping patterns (see [advanced functionality](https://github.com/pgarciacamou/go-patterns/wiki/Wrapping-Patterns)) the **statics** properties extend the outermost pattern prototype only.
+   * when wrapping patterns (see [advanced functionality](https://github.com/pgarciacamou/go-patterns/wiki/Wrapping-Patterns)) the **statics** properties extend the outermost pattern constructor only.
 
 ```js
 var options = {
