@@ -32,7 +32,7 @@ var Singleton = mySingletonBuilder.build();
 
 We are simply obtaining the builder object and executing the method `build()` to create the pattern's constructor, which then can be used to create instances of. This builder object has the exact same format that we send as options to the pattern with the added functionality of a method called `build()`:
 
-```
+```js
 var patternBuilderObject = {
   constructor: function PatternConstructor() {},
   statics: { /* ... */ },
