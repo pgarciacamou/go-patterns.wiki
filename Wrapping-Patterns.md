@@ -12,7 +12,9 @@ Notes:
 2. there is no point if it is the same pattern (is possible but doesn't do anything).
 3. Check [memento's advanced use case](./Memento-Pattern#advance-use-case-undo-redo).
 
-All the patterns in the core library are created using the `createNew()` method exported with the API (see [advanced topics](https://github.com/pgarciacamou/go-patterns/wiki/Creating-Custom-Patterns)). `createNew()` returns a function that dynamically inherits from the options passed to the pattern. When this returned function is executed, it returns a builder object that contains everything needed to build the pattern's constructor.
+Before you use this advanced functionality, you need to understand how the patterns that you want to wrap around each other work, because there could be cases where the functionality of the patterns can overlap, meaning methods can be named the same way, among other stuff, making it a better idea to create the patterns on their own and create a function that uses them accordingly.
+
+Now, all the patterns in the core library are created using the `createNew()` method exported with the API (see [advanced topics](https://github.com/pgarciacamou/go-patterns/wiki/Creating-Custom-Patterns)). `createNew()` returns a function that dynamically inherits from the options passed to the pattern. When this returned function is executed, it returns a builder object that contains everything needed to build the pattern's constructor.
 
 For example, think about the following singleton:
 
