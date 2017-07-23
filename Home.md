@@ -10,8 +10,10 @@ I realize that the pattern implementations in this library are very shallow and 
 2. **publics** [Object] (optional)
    * methods or props that will be appended as the prototype of the pattern class
    * all new instances of the pattern will have access to anything defined within the object
+   * when wrapping patterns (see [advanced functionality](https://github.com/pgarciacamou/go-patterns/wiki/Wrapping-Patterns)) the **publics** properties extend the innermost pattern prototype only.
 3. **statics** [Object] (optional)
    * same as *publics* but everything within this object will be appended to the class rather than the prototype.
+   * when wrapping patterns (see [advanced functionality](https://github.com/pgarciacamou/go-patterns/wiki/Wrapping-Patterns)) the **statics** properties extend the outermost pattern prototype only.
 
 ```js
 var options = {
