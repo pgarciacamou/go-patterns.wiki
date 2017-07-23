@@ -98,7 +98,7 @@ var factoryBuilder = patterns.factory({
 var Factory = factoryBuilder.build();
 ```
 
-But you realised you still need to create a singleton factory after that, you could simply:
+But you realized you still need to create a singleton factory after that, you could simply:
 
 ```js
 var SingletonFactory = patterns.singleton(factoryBuilder).build();
@@ -114,4 +114,6 @@ mySingletonFactoryInstance instanceof SomeFunctionConstructor; // => true
 mySingletonFactoryInstance instanceof Factory; // => true
 ```
 
-One last thing, all this time I've mentioned that the builder object contains everything needed to build the object, but in reality, it contains anything needed for a new pattern to build itself on top of the current one, meaning that it does not actually use the options within the object and actually holds a closure to each of the options needed. In other words, if you were to replace the options with a new constructor, it wouldn't matter, but if you modify any of the options in the builder, they point to the same object and will be reflected in the pattern's definition.
+**NOTE:** We basically used the `factoryBuilder` object to create two patterns, that is the `Factory` and the `SingletonFactory`. Be aware that using the same builder object to build multiple patterns has a very big caveat! The `build()` method does something extremely important, and that is: extending the `statics` object into the pattern's constructor. In this case, we just built to patterns that have the same static options.
+
+One last thing, all this time I've mentioned that the builder object contains everything needed to build the pattern, but in reality, it contains anything needed in case it is needed to wrap it with a different pattern, meaning that it does not use the options within the object and actually holds a closure to each of the options needed. In other words, if you were to replace the options within the builder object, it wouldn't matter, but if you modify any of the options, as they point to the same object, it will be reflected in the pattern's definition.
