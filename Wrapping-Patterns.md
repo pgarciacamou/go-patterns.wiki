@@ -120,7 +120,7 @@ mySingletonFactoryInstance instanceof Factory; // => true
 
 **Be aware:** using the same builder object to build multiple patterns has an unfortunate side effect! The `build()` method has just one task to do, which is extremely important, and that is: extending the `statics` object into the pattern's constructor of the pattern being built. In this case, we just built two patterns that have the same static options, which might not be what was intended in the first place.
 
-Remember, when wrapping patterns, only the outermost pattern's prototype will contain everything within the **publics** object, and only the outermost pattern's constructor will contain everything within the **statics** object. This was designed this way because of the nature of "prototype" object in JavaScript.
+Remember, when wrapping patterns, only the outermost pattern's prototype will contain everything within the **publics** object, and only the outermost pattern's constructor will contain everything within the **statics** object. ~~This was designed this way because of the nature of "prototype" object in JavaScript.~~
 
 A way to get around this could be to manipulate the options manually like this:
 
