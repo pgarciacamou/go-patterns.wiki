@@ -10,7 +10,7 @@ I realize that the pattern implementations in this library are very shallow and 
 2. **publics** [Object] (optional)
    * methods or props that will be appended as the prototype of the pattern constructor.
    * all new instances of the pattern will have access to anything defined within the object.
-   * when wrapping patterns (see [advanced functionality](https://github.com/pgarciacamou/go-patterns/wiki/Wrapping-Patterns)) the **publics** object is applied to the innermost pattern *prototype* only.
+   * when wrapping patterns (see [advanced functionality](https://github.com/pgarciacamou/go-patterns/wiki/Wrapping-Patterns)) the **publics** object is applied to the outermost pattern *prototype* only.
 3. **statics** [Object] (optional)
    * same as *publics* but everything within this object will be appended to the constructor rather than the prototype.
    * when wrapping patterns (see [advanced functionality](https://github.com/pgarciacamou/go-patterns/wiki/Wrapping-Patterns)) the **statics** object is applied to the outermost pattern *constructor* only.
@@ -29,13 +29,13 @@ var instance = new Pattern();
 
 Before we begin, please feel free to contribute to the core library as I'm open to any constructive ideas to improve it. That means, if the wiki is wrong, or you want to add a new pattern, or you have questions, or if you believe that a pattern is incorrect, could be simplified even further, could be improved, needs some fixes, or it is entirely wrong, please create an issue and/or PR.
 
-Now, there are multiple examples (usually 3) per pattern, the **examples are based on made up problems** which can be exaggerated or simplified to function as mere illustrations on how to use each of the features of the pattern at hand and the *go-patterns* library. In other words, the example might not be a real life solution for the problem illustrated.
+Now, there are multiple examples (usually 3) per pattern, the **examples are based on made up problems** which can be exaggerated or simplified to function as mere illustrations on how to use each of the features of the pattern at hand and the *go-patterns* library. In other words, the example might not be a real-life solution for the problem illustrated.
 
 ## Creational
 
 > Creational design patterns focus on handling object creation mechanisms where objects are created in a manner suitable for the situation we're working in. The basic approach to object creation might otherwise lead to added complexity in a project whilst these patterns aim to solve this problem by controlling the creation process.
 > 
-> Some of the patterns that fall under this category are: Constructor, Factory, Abstract, Prototype, Singleton and Builder.
+> Some of the patterns that fall under this category are Constructor, Factory, Abstract, Prototype, Singleton, and Builder.
 >
 > \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
 
@@ -46,7 +46,7 @@ Now, there are multiple examples (usually 3) per pattern, the **examples are bas
 
 > Behavioral patterns focus on improving or streamlining the communication between disparate objects in a system.
 >
-> Some behavioral patterns include: Iterator, Mediator, Observer and Visitor.
+> Some behavioral patterns include Iterator, Mediator, Observer, and Visitor.
 >
 > \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
 
@@ -60,7 +60,7 @@ Now, there are multiple examples (usually 3) per pattern, the **examples are bas
 
 > Structural patterns are concerned with object composition and typically identify simple ways to realize relationships between different objects. They help ensure that when one part of a system changes, the entire structure of the system doesn't need to do the same. They also assist in recasting parts of the system which don't fit a particular purpose into those that do.
 >
-> Patterns that fall under this category include: Decorator, Facade, Flyweight, Adapter and Proxy.
+> Patterns that fall under this category include Decorator, Facade, Flyweight, Adapter, and Proxy.
 >
 > \- [Learning JavaScript Design Patterns](https://addyosmani.com/resources/essentialjsdesignpatterns/book)
 
